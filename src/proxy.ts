@@ -16,7 +16,7 @@ async function decrypt(session: string | undefined = '') {
     }
 }
 
-export async function middleware(request: NextRequest) {
+export async function proxy(request: NextRequest) {
     const sessionCookie = request.cookies.get('session')?.value
     const session = await decrypt(sessionCookie)
 
