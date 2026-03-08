@@ -1,0 +1,241 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  password  String
+  firstName String
+  lastName  String
+  role      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  conversations Conversation[] @relation("UserConversations")
+  messages      Message[]
+  
+  // Profile Fields
+  bio           String?
+  location      String?
+  portfolioLink String?
+  
+  skills        String? // Comma separated
+  field         String? // e.g. "UI/UX", "Game Dev"
+  portfolioTone String?
+  portfolioGoal String?
+  
+  projects      Project[]
+  
+  followedBy    Follows[] @relation("followedBy")
+  following     Follows[] @relation("following")
+
+  notificationsReceived Notification[] @relation("NotificationReceiver")
+  notificationsSent     Notification[] @relation("NotificationActor")
+  
+  comments              Comment[]
+  likes                 Like[]
+  ratings               Rating[]
+  
+  // Marketplace Relations
+  items                 Item[]            @relation("CreatedItems")
+  purchases             Purchase[]
+  transactions          Transaction[]
+  earnings              CreatorEarnings[]
+}
+
+model Follows {
+  follower    User   @relation("following", fields: [followerId], references: [id])
+  followerId  String
+  following   User   @relation("followedBy", fields: [followingId], references: [id])
+  followingId String
+
+  @@id([followerId, followingId])
+}
+
+model Notification {
+  id        String   @id @default(uuid())
+  createdAt DateTime @default(now())
+  isRead    Boolean  @default(false)
+  type      String   // FOLLOW, PROJECT_LIKE, PROJECT_SAVE, EXHIBITION_SELECT, EXHIBITION_LIVE, COMMENT, REPLY
+
+  receiverId String
+  receiver   User   @relation("NotificationReceiver", fields: [receiverId], references: [id])
+
+  actorId    String
+  actor      User   @relation("NotificationActor", fields: [actorId], references: [id])
+
+  entityId   String? // ID of the project or exhibition or comment
+}
+
+model Project {
+  id          String   @id @default(uuid())
+  title       String
+  description String
+  imageUrl    String?
+  fileUrl     String?
+  uploadType  String   @default("image") // 'image', 'video', '3d_model', '3d_asset'
+  createdAt   DateTime @default(now())
+  
+  userId      String
+  user        User     @relation(fields: [userId], references: [id])
+
+  comments    Comment[]
+  likes       Like[]
+}
+
+model Like {
+  projectId String
+  project   Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  
+  userId    String
+  user      User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  createdAt DateTime @default(now())
+
+  @@id([projectId, userId])
+}
+
+model Comment {
+  id        String   @id @default(uuid())
+  content   String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  isEdited  Boolean  @default(false)
+  isPinned  Boolean  @default(false)
+
+  // Relations
+  projectId String
+  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  authorId  String
+  author    User     @relation(fields: [authorId], references: [id])
+
+  parentId  String?
+  parent    Comment? @relation("CommentReplies", fields: [parentId], references: [id], onDelete: Cascade)
+  replies   Comment[] @relation("CommentReplies")
+}
+
+model Conversation {
+  id        String   @id @default(uuid())
+  intent    String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  participants User[]    @relation("UserConversations")
+  messages     Message[]
+}
+
+model Message {
+  id             String       @id @default(uuid())
+  content        String
+  createdAt      DateTime     @default(now())
+
+  senderId       String
+  sender         User         @relation(fields: [senderId], references: [id])
+
+  conversationId String
+  conversation   Conversation @relation(fields: [conversationId], references: [id])
+}
+
+// Marketplace Models
+
+model Item {
+  id          String   @id @default(uuid())
+  creatorId   String
+  creator     User     @relation("CreatedItems", fields: [creatorId], references: [id])
+  
+  assetType   String   // '3d_model', 'image', 'video', 'design' ('document' removed)
+  title       String
+  description String?
+  category    String
+  tags        String   // Comma separated
+  
+  // Content
+  assetUrl    String   // Path in protected storage
+  previewUrl  String   // Public URL
+  
+  // Commercial
+  isPaid      Boolean  @default(false)
+  price       Float    @default(0)
+  currency    String   @default("USD")
+  
+  // Licensing
+  licenseCommercial Boolean @default(false)
+  allowRemix        Boolean @default(false)
+  
+  status      String   @default("draft") // 'draft', 'published', 'archived'
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // Analytics / Social
+  averageRating     Float @default(0)
+  totalRatingsCount Int   @default(0)
+  
+  purchases   Purchase[]
+  transactions Transaction[]
+  ratings     Rating[]
+}
+
+model Rating {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  itemId    String
+  item      Item     @relation(fields: [itemId], references: [id])
+  rating    Int      // 1-5
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([userId, itemId])
+}
+
+model Transaction {
+  id            String   @id @default(uuid())
+  buyerId       String
+  buyer         User     @relation(fields: [buyerId], references: [id])
+  
+  itemId        String
+  item          Item     @relation(fields: [itemId], references: [id])
+  
+  itemPrice     Float
+  platformFee   Float
+  totalAmount   Float
+  
+  status        String   // 'pending', 'completed', 'failed'
+  timestamp     DateTime @default(now())
+}
+
+model Purchase {
+  id          String   @id @default(uuid())
+  buyerId     String
+  buyer       User     @relation(fields: [buyerId], references: [id])
+  
+  itemId      String
+  item        Item     @relation(fields: [itemId], references: [id])
+  
+  purchasedAt DateTime @default(now())
+
+  @@unique([buyerId, itemId])
+}
+
+model CreatorEarnings {
+  id        String   @id @default(uuid())
+  creatorId String
+  creator   User     @relation(fields: [creatorId], references: [id])
+  amount    Float
+  source    String   // e.g. "Sale: ItemName"
+  createdAt DateTime @default(now())
+}
+
+model PlatformEarnings {
+  id        String   @id @default(uuid())
+  amount    Float
+  source    String   // e.g. "Fee: ItemName"
+  createdAt DateTime @default(now())
+}
