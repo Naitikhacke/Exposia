@@ -13,12 +13,8 @@ export default function ExhibitionPage() {
         <div className="fixed inset-0 bg-black z-50 overflow-hidden">
             {/* Background / 3D Scene Placeholder */}
             <div className="absolute inset-0 bg-gradient-to-b from-black/20 to-black/60 z-10 pointer-events-none" />
-            <div className="absolute inset-0">
-                <img
-                    src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=2564&auto=format&fit=crop"
-                    alt="Exhibition Art"
-                    className="w-full h-full object-cover"
-                />
+            <div className="absolute inset-0 bg-zinc-900 flex items-center justify-center">
+                <div className="w-full h-full bg-gradient-to-br from-primary/5 to-secondary/5" />
             </div>
 
             {/* Top Controls */}
@@ -66,20 +62,20 @@ export default function ExhibitionPage() {
                     >
                         <div className="max-w-4xl mx-auto flex items-end justify-between">
                             <div>
-                                <h1 className="text-4xl md:text-6xl font-bold text-white mb-2 text-glow">Neon Cityscape</h1>
+                                <h1 className="text-4xl md:text-6xl font-bold text-white mb-2 text-glow">Virtual Exhibition</h1>
                                 <div className="flex items-center gap-4 mb-6">
                                     <div className="flex items-center gap-2">
-                                        <div className="w-8 h-8 rounded-full overflow-hidden border border-white/20">
-                                            <img src="https://github.com/shadcn.png" alt="Creator" className="w-full h-full object-cover" />
+                                        <div className="w-8 h-8 rounded-full overflow-hidden border border-white/20 bg-zinc-800">
+                                            {/* Generic avatar icon placeholder */}
+                                            <div className="w-full h-full flex items-center justify-center text-[10px] text-gray-500">EX</div>
                                         </div>
-                                        <span className="text-white font-medium">Alex Designer</span>
+                                        <span className="text-white font-medium">Exposia Creator</span>
                                     </div>
                                     <span className="text-gray-400">•</span>
-                                    <span className="text-primary">3D Concept Art</span>
+                                    <span className="text-primary">Featured Work</span>
                                 </div>
                                 <p className="text-gray-300 max-w-xl text-lg leading-relaxed">
-                                    A deep dive into cyberpunk aesthetics using volumetric lighting and procedural textures.
-                                    Created in Blender 4.0 and rendered with Cycles.
+                                    Experiencing the next generation of creative digital assets in an immersive virtual environment.
                                 </p>
                             </div>
 

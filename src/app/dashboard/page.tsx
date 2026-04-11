@@ -1,22 +1,33 @@
-"use client";
 import { StatsCard } from "@/components/dashboard/stats-card";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Eye, Heart, DollarSign, TrendingUp, Upload, ArrowRight, MoreHorizontal } from "lucide-react";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { prisma } from "@/lib/prisma";
+import { cookies } from "next/headers";
+import { decrypt } from "@/lib/session";
 
-export default function DashboardPage() {
+export default async function DashboardPage() {
+    const cookieStore = await cookies();
+    const session = cookieStore.get("session")?.value;
+    const payload = await decrypt(session);
+    const userId = payload?.userId as string;
+
+    const user = await prisma.user.findUnique({
+        where: { id: userId },
+        select: { firstName: true }
+    });
+
     return (
         <div className="space-y-8">
             {/* Welcome Section */}
             <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
                 <div>
                     <h1 className="text-3xl font-bold text-white mb-2">Dashboard Overview</h1>
-                    <p className="text-gray-400">Welcome back, Alex. Here's what's happening with your portfolio.</p>
+                    <p className="text-gray-400">Welcome back, {user?.firstName || "Creator"}. Here's what's happening with your portfolio.</p>
                 </div>
                 <div className="flex gap-3">
-                    <Link href="/profile">
+                    <Link href={`/profile/${userId}`}>
                         <Button variant="outline" className="border-white/10 hover:bg-white/5 hover:text-white">
                             View Portfolio
                         </Button>
@@ -29,36 +40,36 @@ export default function DashboardPage() {
                 </div>
             </div>
 
-            {/* Stats Grid */}
+            {/* Stats Grid - Keeping placeholders but better values */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                 <StatsCard
                     title="Total Views"
-                    value="124.5K"
-                    change="12%"
+                    value="0"
+                    change="0%"
                     isPositive={true}
                     icon={Eye}
                     color="text-blue-400"
                 />
                 <StatsCard
                     title="Total Likes"
-                    value="8,942"
-                    change="5.4%"
+                    value="0"
+                    change="0%"
                     isPositive={true}
                     icon={Heart}
                     color="text-pink-500"
                 />
                 <StatsCard
                     title="Revenue"
-                    value="$3,240"
-                    change="18.2%"
+                    value="$0"
+                    change="0%"
                     isPositive={true}
                     icon={DollarSign}
                     color="text-green-400"
                 />
                 <StatsCard
                     title="Engagement"
-                    value="24%"
-                    change="-2.1%"
+                    value="0%"
+                    change="0%"
                     isPositive={false}
                     icon={TrendingUp}
                     color="text-purple-500"
@@ -74,23 +85,8 @@ export default function DashboardPage() {
                         <Button variant="ghost" size="sm" className="text-gray-400 hover:text-white">View All</Button>
                     </CardHeader>
                     <CardContent>
-                        <div className="space-y-6">
-                            {[1, 2, 3, 4].map((item) => (
-                                <div key={item} className="flex items-center justify-between group">
-                                    <div className="flex items-center gap-4">
-                                        <div className="w-12 h-12 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center">
-                                            <Heart className="w-5 h-5 text-pink-500" />
-                                        </div>
-                                        <div>
-                                            <p className="text-white font-medium group-hover:text-primary transition-colors">New like on "Cyberpunk City"</p>
-                                            <p className="text-xs text-gray-500">2 minutes ago • by @sarah_design</p>
-                                        </div>
-                                    </div>
-                                    <Button variant="ghost" size="icon" className="opacity-0 group-hover:opacity-100 transition-opacity text-gray-400 hover:text-white">
-                                        <ArrowRight className="w-4 h-4" />
-                                    </Button>
-                                </div>
-                            ))}
+                        <div className="text-center py-20 text-gray-500">
+                            No recent activity found.
                         </div>
                     </CardContent>
                 </Card>
@@ -101,25 +97,8 @@ export default function DashboardPage() {
                         <CardTitle className="text-xl font-bold">Top Projects</CardTitle>
                     </CardHeader>
                     <CardContent>
-                        <div className="space-y-6">
-                            {[1, 2, 3].map((item) => (
-                                <div key={item} className="flex items-center gap-4 group cursor-pointer">
-                                    <div className="w-16 h-12 rounded-md bg-gray-800 overflow-hidden relative">
-                                        <div className="absolute inset-0 bg-gradient-to-tr from-primary/20 to-transparent" />
-                                    </div>
-                                    <div className="flex-1">
-                                        <p className="text-white font-medium truncate group-hover:text-primary transition-colors">Neon Genesis Interface</p>
-                                        <p className="text-xs text-gray-500">12.4k views</p>
-                                    </div>
-                                    <Button variant="ghost" size="icon" className="h-8 w-8 text-gray-500 hover:text-white">
-                                        <MoreHorizontal className="w-4 h-4" />
-                                    </Button>
-                                </div>
-                            ))}
-
-                            <Button variant="outline" className="w-full border-white/10 hover:bg-white/5 hover:text-white mt-4">
-                                Manage Projects
-                            </Button>
+                        <div className="text-center py-20 text-gray-500">
+                            No projects uploaded yet.
                         </div>
                     </CardContent>
                 </Card>

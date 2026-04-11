@@ -39,8 +39,7 @@ export async function completeOnboarding(data: {
                     userId: session.userId as string,
                     title: proj.title,
                     description: proj.description,
-                    // imageUrl: can be added later or we can assign random placeholders
-                    imageUrl: `https://source.unsplash.com/random/800x600/?${encodeURIComponent(proj.title)}`
+                    imageUrl: null // No more AI-generated sample images
                 })),
             });
         }

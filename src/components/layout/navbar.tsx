@@ -47,7 +47,6 @@ export function Navbar({ user }: NavbarProps) {
     ] : [
         { name: "Features", href: "/#features" },
         { name: "How it Works", href: "/#how-it-works" },
-        { name: "Trending", href: "/#trending" },
     ];
 
     return (
@@ -55,34 +54,36 @@ export function Navbar({ user }: NavbarProps) {
             <motion.nav
                 initial={{ y: -100, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
-                transition={{ duration: 0.5, ease: "circOut" }}
-                className={`fixed top-0 left-0 right-0 z-50 h-16 transition-all duration-500 ${isScrolled || isLoggedIn ? "glass-strong border-b border-white/5" : "bg-transparent border-transparent py-2"
-                    } flex items-center justify-between px-4 md:px-6 lg:px-8`}
+                transition={{ duration: 0.3, ease: "easeInOut" }}
+                className={`fixed top-0 left-0 right-0 z-50 h-20 transition-all duration-300 ${isScrolled ? "bg-background/80 backdrop-blur-xl border-b border-white/5 shadow-sm" : "bg-transparent border-transparent"
+                    } flex items-center justify-between px-6 lg:px-8`}
             >
-                <div className="flex items-center gap-8 lg:gap-12">
-                    <Link href="/" className="text-2xl font-bold tracking-tighter group relative flex items-center">
-                        <span className="relative z-10">EXPOSIA</span>
+                <div className="flex items-center flex-1 z-10">
+                    <Link href="/" className="flex items-center gap-3 group relative">
+                        <img src="/logo.png" alt="Exposia Logo" className="w-10 h-10" />
+                        <span className="text-3xl font-bold tracking-tighter relative z-10">EXPOSIA</span>
                         <span className="text-primary group-hover:text-white transition-colors duration-300">.</span>
                         <span className="absolute -inset-2 bg-primary/20 blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-full" />
                     </Link>
-
-                    <div className="hidden md:flex items-center gap-6 text-sm font-medium text-gray-400">
-                        {navLinks.map((link) => (
-                            <Link
-                                key={link.name}
-                                href={link.href}
-                                className={`hover:text-primary transition-colors relative group overflow-hidden ${pathname === link.href ? "text-white" : ""}`}
-                            >
-                                {link.name}
-                                <span className={`absolute bottom-0 left-0 w-full h-[1px] bg-primary transform transition-transform duration-300 ${pathname === link.href ? "translate-x-0" : "-translate-x-full group-hover:translate-x-0"}`} />
-                            </Link>
-                        ))}
-                    </div>
                 </div>
 
-                <div className="flex items-center gap-4 md:gap-6">
+                {/* Centered Navigation Links for Desktop */}
+                <div className="hidden md:flex items-center justify-center gap-6 lg:gap-8 text-base font-medium text-muted-foreground whitespace-nowrap px-4">
+                    {navLinks.map((link) => (
+                        <Link
+                            key={link.name}
+                            href={link.href}
+                            className={`hover:text-primary transition-colors relative group overflow-hidden ${pathname === link.href ? "text-foreground" : ""}`}
+                        >
+                            {link.name}
+                            <span className={`absolute bottom-0 left-0 w-full h-[2px] rounded-full bg-primary transform transition-transform duration-300 ${pathname === link.href ? "translate-x-0" : "-translate-x-full group-hover:translate-x-0"}`} />
+                        </Link>
+                    ))}
+                </div>
+
+                <div className="flex items-center justify-end flex-1 gap-3 md:gap-5 z-10 min-w-0">
                     {isLoggedIn && (
-                        <div className="hidden md:block w-64">
+                        <div className="hidden md:block w-48 lg:w-64 shrink">
                             <SearchBar variant="default" className="w-full" />
                         </div>
                     )}

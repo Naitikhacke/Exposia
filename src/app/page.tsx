@@ -25,7 +25,8 @@ export default async function Home() {
           select: {
             followedBy: true,
             following: true,
-            projects: true
+            projects: true,
+            items: true
           }
         }
       }
@@ -45,9 +46,56 @@ export default async function Home() {
           role: true,
           field: true
         }
+      },
+      _count: {
+        select: { likes: true }
       }
     }
   });
+
+  // Fetch platform activity
+  const last24h = new Date(Date.now() - 24 * 60 * 60 * 1000);
+  const [newProjectsCount, newUsersCount, realTrendingProjects] = await Promise.all([
+    prisma.project.count({
+      where: { createdAt: { gte: last24h } }
+    }),
+    prisma.user.count({
+      where: { createdAt: { gte: last24h } }
+    }),
+    prisma.project.findMany({
+      take: 4,
+      orderBy: { likes: { _count: 'desc' } },
+      include: {
+        user: {
+          select: { firstName: true, lastName: true }
+        },
+        _count: {
+          select: { likes: true }
+        }
+      }
+    })
+  ]);
+
+  const activityByDate = {
+    newProjects: newProjectsCount,
+    newCreators: newUsersCount
+  };
+
+  const trendingProjects = realTrendingProjects.map(p => ({
+    id: p.id,
+    title: p.title,
+    creator: `${p.user.firstName} ${p.user.lastName}`,
+    img: p.imageUrl || "/logo.png" // Using brand logo as generic fallback instead of sample imagery
+  }));
+
+  const trendingTags = ["#3DArt", "#ConceptArt", "#Blender", "#Animation", "#Illustration"]; // Still static but better than "sample"
+
+  // Fetch user likes if logged in
+  const userLikes = user ? await prisma.like.findMany({
+    where: { userId: user.id },
+    select: { projectId: true }
+  }) : [];
+  const likedProjectIds = new Set(userLikes.map(l => l.projectId));
 
   const posts = realProjects.map((project) => ({
     id: project.id,
@@ -59,19 +107,29 @@ export default async function Home() {
     },
     content: {
       type: (project.uploadType || "image") as "image" | "video" | "3d_model" | "3d_asset",
-      src: project.fileUrl || project.imageUrl || "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=2564&auto=format&fit=crop",
+      src: project.fileUrl || project.imageUrl || "/logo.png", // Generic fallback
       aspectRatio: "video" // simplified for now
     },
     title: project.title,
     description: project.description,
     tags: ["Project"], // Tagging system to be implemented
-    stats: { likes: 0 } // Real stats to be implemented
+    stats: { likes: project._count.likes },
+    isLiked: likedProjectIds.has(project.id)
   }));
 
   return (
     <main className="min-h-screen bg-background text-foreground selection:bg-primary selection:text-black overflow-x-hidden">
-      <Navbar user={user} />
-      {user ? <FeedPage posts={posts} user={user} /> : <LandingPage />}
+      {user ? (
+        <FeedPage
+          posts={posts}
+          user={user}
+          activity={activityByDate}
+          trendingProjects={trendingProjects}
+          trendingTags={trendingTags}
+        />
+      ) : (
+        <LandingPage />
+      )}
     </main>
   );
 }

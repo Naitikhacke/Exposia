@@ -7,6 +7,8 @@ import { ArrowLeft, Share2, Info, User } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
+import { toggleLike } from "@/actions/projects";
+import { Heart } from "lucide-react";
 
 interface ProjectViewerProps {
     project: {
@@ -22,7 +24,9 @@ interface ProjectViewerProps {
             lastName: string;
         };
         isOwner: boolean;
-        userId: string; // Add this to match what we need (owner id)
+        userId: string;
+        likesCount?: number;
+        isLiked?: boolean;
     };
     currentUser: { id: string } | null;
 }
@@ -36,6 +40,35 @@ function ModelViewer({ url }: { url: string }) {
 
 export function ProjectViewer({ project, currentUser }: ProjectViewerProps) {
     const router = useRouter();
+    const [isLiked, setIsLiked] = useState(project.isLiked || false);
+    const [likesCount, setLikesCount] = useState(project.likesCount || 0);
+
+    const handleLike = async () => {
+        if (!currentUser) {
+            router.push('/login');
+            return;
+        }
+
+        const newIsLiked = !isLiked;
+        const newLikesCount = newIsLiked ? likesCount + 1 : likesCount - 1;
+
+        setIsLiked(newIsLiked);
+        setLikesCount(newLikesCount);
+
+        try {
+            const result = await toggleLike(project.id);
+            if (result.error) {
+                // Revert on error
+                setIsLiked(!newIsLiked);
+                setLikesCount(likesCount);
+                console.error(result.error);
+            }
+        } catch (error) {
+            setIsLiked(!newIsLiked);
+            setLikesCount(likesCount);
+            console.error("Failed to like post:", error);
+        }
+    };
 
     const renderContent = () => {
         if (project.uploadType === '3d_model' && project.fileUrl) {
@@ -115,6 +148,21 @@ export function ProjectViewer({ project, currentUser }: ProjectViewerProps) {
                                 </span>
                                 <span className="text-sm font-medium">{project.user.firstName} {project.user.lastName}</span>
                             </Link>
+
+                            <div className="flex items-center gap-4 mt-8">
+                                <button
+                                    onClick={handleLike}
+                                    className={`flex items-center gap-2 px-4 py-2 rounded-lg transition-all duration-200 ${isLiked ? "bg-accent/20 text-accent border border-accent/30" : "bg-white/5 text-gray-400 border border-white/10 hover:border-white/20 hover:text-white"
+                                        }`}
+                                >
+                                    <Heart className={`w-5 h-5 ${isLiked ? "fill-current" : ""}`} />
+                                    <span className="font-bold">{likesCount}</span>
+                                </button>
+
+                                <Button variant="ghost" size="icon" className="h-10 w-10 bg-white/5 border border-white/10 text-gray-400 hover:text-white">
+                                    <Share2 className="w-5 h-5" />
+                                </Button>
+                            </div>
                         </div>
 
                         <div className="mt-6 space-y-2">

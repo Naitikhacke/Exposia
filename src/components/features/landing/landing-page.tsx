@@ -1,7 +1,7 @@
 import { Hero } from "@/components/features/landing/hero";
 import { FeaturesSection } from "@/components/features/landing/features-section";
 import { HowItWorks } from "@/components/features/landing/how-it-works";
-import { TrendingCreators } from "@/components/features/landing/trending-creators";
+
 import { Footer } from "@/components/layout/footer";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
@@ -12,7 +12,7 @@ export function LandingPage() {
             <Hero />
             <FeaturesSection />
             <HowItWorks />
-            <TrendingCreators />
+
 
             {/* CTA Banner */}
             <section className="py-40 px-6 text-center relative overflow-hidden">
@@ -21,7 +21,7 @@ export function LandingPage() {
 
                 <div className="relative z-10 max-w-4xl mx-auto">
                     <h2 className="text-5xl md:text-7xl font-bold mb-10 tracking-tight text-glow">
-                        Ready to <span className="text-primary">Expose</span> Your Art?
+                        Get the <span className="text-primary">exposure</span> you always <span className="text-primary">needed</span>
                     </h2>
                     <Link href="/signup">
                         <Button variant="neon" size="lg" className="text-xl px-12 py-8 rounded-full font-bold shadow-[0_0_30px_rgba(0,240,255,0.3)] hover:shadow-[0_0_50px_rgba(0,240,255,0.6)]">

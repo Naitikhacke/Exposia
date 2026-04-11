@@ -2,7 +2,7 @@
 
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
-import { Image as ImageIcon, LayoutGrid, FileText, Settings, User, LogOut } from "lucide-react";
+import { Image as ImageIcon, LayoutGrid, FileText, Settings, User, LogOut, Users, UserPlus, ShieldCheck } from "lucide-react";
 import Link from "next/link";
 import { logoutUser } from "@/actions/auth";
 
@@ -22,41 +22,57 @@ interface LeftSidebarProps {
 }
 
 export function LeftSidebar({ user }: LeftSidebarProps) {
-    const stats = user?._count || { followedBy: 0, projects: 0, following: 0 };
+    const stats = user?._count || { followedBy: 0, projects: 0, following: 0, items: 0 };
+    const totalPosts = stats.projects + (stats as any).items || 0;
 
     return (
-        <aside className="hidden lg:block w-80 fixed left-0 top-16 bottom-0 p-6 overflow-y-auto border-r border-white/5 bg-black/50 backdrop-blur-sm z-40">
+        <aside className="w-full h-full">
             <div className="space-y-8">
                 {/* Profile Card */}
                 <div className="glass rounded-2xl p-6 text-center relative overflow-hidden group">
                     <div className="absolute inset-0 bg-gradient-to-b from-primary/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
                     <div className="relative z-10">
-                        <div className="w-24 h-24 mx-auto rounded-full p-[2px] bg-gradient-to-br from-primary to-secondary mb-4">
-                            <div className="w-full h-full rounded-full overflow-hidden border-2 border-black">
+                        <div className="w-28 h-28 mx-auto rounded-full p-[2px] bg-gradient-to-br from-primary to-secondary mb-4">
+                            <div className="w-full h-full rounded-full overflow-hidden border-2 border-background">
                                 <img
-                                    src="https://github.com/shadcn.png"
+                                    src={user ? `https://api.dicebear.com/7.x/avataaars/svg?seed=${user.id}` : "https://github.com/shadcn.png"}
                                     alt="Profile"
                                     className="w-full h-full object-cover"
                                 />
                             </div>
                         </div>
 
-                        <h3 className="text-lg font-bold text-white mb-1">{user ? `${user.firstName} ${user.lastName}` : "Guest User"}</h3>
-                        <p className="text-sm text-primary mb-4">{user?.field || user?.role || "Creator"}</p>
+                        <div className="flex items-center justify-center gap-2 mb-1">
+                            <h3 className="text-lg font-bold text-white">{user ? `${user.firstName} ${user.lastName}` : "Guest User"}</h3>
+                            <div className="flex items-center justify-center bg-primary/20 text-primary px-1.5 py-0.5 rounded text-[10px] font-bold tracking-wider">
+                                <ShieldCheck className="w-3 h-3 mr-1" />
+                                PRO
+                            </div>
+                        </div>
+                        <div className="flex items-center justify-center gap-2 mb-4">
+                            <span className="px-2 py-0.5 rounded-full bg-white/5 border border-white/10 text-xs text-gray-300">
+                                {user?.field || user?.role || "Creator"}
+                            </span>
+                        </div>
 
-                        <div className="flex justify-center gap-6 mb-6 text-sm">
-                            <div className="text-center">
-                                <p className="font-bold text-white">{stats.followedBy}</p>
-                                <p className="text-xs text-gray-400">Followers</p>
+                        <div className="flex justify-center gap-4 mb-8 text-sm w-full border-t border-b border-border/50 py-4 mt-6">
+                            <div className="text-center flex-1 flex flex-col items-center">
+                                <Users className="w-4 h-4 text-gray-400 mb-1" />
+                                <p className="font-bold text-white text-lg">{stats.followedBy}</p>
+                                <p className="text-[10px] sm:text-[11px] font-medium text-muted-foreground uppercase tracking-widest mt-0.5">Followers</p>
                             </div>
-                            <div className="text-center">
-                                <p className="font-bold text-white">{stats.projects}</p>
-                                <p className="text-xs text-gray-400">Posts</p>
+                            <div className="w-[1px] bg-border/50" />
+                            <div className="text-center flex-1 flex flex-col items-center">
+                                <ImageIcon className="w-4 h-4 text-gray-400 mb-1" />
+                                <p className="font-bold text-white text-lg">{totalPosts}</p>
+                                <p className="text-[10px] sm:text-[11px] font-medium text-muted-foreground uppercase tracking-widest mt-0.5">Posts</p>
                             </div>
-                            <div className="text-center">
-                                <p className="font-bold text-white">{stats.following}</p>
-                                <p className="text-xs text-gray-400">Following</p>
+                            <div className="w-[1px] bg-border/50" />
+                            <div className="text-center flex-1 flex flex-col items-center">
+                                <UserPlus className="w-4 h-4 text-gray-400 mb-1" />
+                                <p className="font-bold text-white text-lg">{stats.following}</p>
+                                <p className="text-[10px] sm:text-[11px] font-medium text-muted-foreground uppercase tracking-widest mt-0.5">Following</p>
                             </div>
                         </div>
 

@@ -14,17 +14,29 @@ const config: Config = {
                 background: "var(--background)",
                 foreground: "var(--foreground)",
                 primary: {
-                    DEFAULT: "#00F0FF", // Neon Cyan
-                    foreground: "#000000",
+                    DEFAULT: "var(--primary)",
+                    foreground: "var(--primary-foreground)",
                 },
                 secondary: {
-                    DEFAULT: "#7000FF", // Deep Purple
-                    foreground: "#FFFFFF",
+                    DEFAULT: "var(--secondary)",
+                    foreground: "var(--secondary-foreground)",
                 },
                 accent: {
-                    DEFAULT: "#FF0055", // Hot Pink
-                    foreground: "#FFFFFF",
+                    DEFAULT: "var(--accent)",
+                    foreground: "var(--accent-foreground)",
                 },
+                card: {
+                    DEFAULT: "var(--card)",
+                    elevated: "#1C1C1C",
+                    foreground: "var(--card-foreground)",
+                },
+                muted: {
+                    DEFAULT: "var(--muted)",
+                    foreground: "var(--muted-foreground)",
+                },
+                border: "var(--border)",
+                input: "var(--input)",
+                ring: "var(--ring)",
                 glass: {
                     100: "rgba(255, 255, 255, 0.1)",
                     200: "rgba(255, 255, 255, 0.2)",

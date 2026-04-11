@@ -90,7 +90,7 @@ export function Hero() {
                     </div>
 
                     <h1 className="text-6xl md:text-8xl lg:text-9xl font-bold tracking-tighter mb-6 text-white leading-none drop-shadow-2xl">
-                        EXPOSE <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-white to-secondary animate-gradient-x neon-text">YOUR ART</span>
+                        GET THE <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-white to-secondary animate-gradient-x neon-text">EXPOSURE</span> YOU ALWAYS <span className="text-primary neon-text">NEEDED</span>
                     </h1>
 
                     <p className="text-xl md:text-2xl text-gray-300 max-w-2xl mx-auto mb-10 font-light leading-relaxed drop-shadow-lg">

@@ -18,75 +18,85 @@ export default async function DashboardOverviewPage() {
             </div>
 
             {/* Stats Grid */}
-            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-                <Card className="bg-black/40 border-white/10 text-white">
+            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+                <Card className="card-hover bg-card border border-border text-foreground pt-2">
                     <CardHeader className="flex flex-row items-center justify-between pb-2">
-                        <CardTitle className="text-sm font-medium text-gray-400">Total Earnings</CardTitle>
-                        <DollarSign className="h-4 w-4 text-green-400" />
+                        <CardTitle className="text-sm font-medium text-muted-foreground">Total Earnings</CardTitle>
+                        <div className="p-2 rounded-lg bg-secondary">
+                            <DollarSign className="h-4 w-4 text-foreground" />
+                        </div>
                     </CardHeader>
                     <CardContent>
-                        <div className="text-2xl font-bold">${stats.totalEarnings.toFixed(2)}</div>
-                        <p className="text-xs text-gray-500 mt-1">Lifetime revenue</p>
+                        <div className="text-2xl font-bold text-foreground tracking-tight">${stats.totalEarnings.toFixed(2)}</div>
+                        <p className="text-xs font-medium text-muted-foreground mt-1">Lifetime revenue</p>
                     </CardContent>
                 </Card>
-                <Card className="bg-black/40 border-white/10 text-white">
+                <Card className="card-hover bg-card border border-border text-foreground pt-2">
                     <CardHeader className="flex flex-row items-center justify-between pb-2">
-                        <CardTitle className="text-sm font-medium text-gray-400">Total Sales</CardTitle>
-                        <ShoppingBag className="h-4 w-4 text-blue-400" />
+                        <CardTitle className="text-sm font-medium text-muted-foreground">Total Sales</CardTitle>
+                        <div className="p-2 rounded-lg bg-secondary">
+                            <ShoppingBag className="h-4 w-4 text-foreground" />
+                        </div>
                     </CardHeader>
                     <CardContent>
-                        <div className="text-2xl font-bold">{stats.totalSales}</div>
-                        <p className="text-xs text-gray-500 mt-1">Items sold</p>
+                        <div className="text-2xl font-bold text-foreground tracking-tight">{stats.totalSales}</div>
+                        <p className="text-xs font-medium text-muted-foreground mt-1">Items sold</p>
                     </CardContent>
                 </Card>
-                <Card className="bg-black/40 border-white/10 text-white">
+                <Card className="card-hover bg-card border border-border text-foreground pt-2">
                     <CardHeader className="flex flex-row items-center justify-between pb-2">
-                        <CardTitle className="text-sm font-medium text-gray-400">Total Uploads</CardTitle>
-                        <Package className="h-4 w-4 text-purple-400" />
+                        <CardTitle className="text-sm font-medium text-muted-foreground">Total Uploads</CardTitle>
+                        <div className="p-2 rounded-lg bg-secondary">
+                            <Package className="h-4 w-4 text-foreground" />
+                        </div>
                     </CardHeader>
                     <CardContent>
-                        <div className="text-2xl font-bold">{stats.totalUploads}</div>
-                        <p className="text-xs text-gray-500 mt-1">Assets published</p>
+                        <div className="text-2xl font-bold text-foreground tracking-tight">{stats.totalUploads}</div>
+                        <p className="text-xs font-medium text-muted-foreground mt-1">Assets published</p>
                     </CardContent>
                 </Card>
-                <Card className="bg-black/40 border-white/10 text-white">
+                <Card className="card-hover bg-card border border-border text-foreground pt-2">
                     <CardHeader className="flex flex-row items-center justify-between pb-2">
-                        <CardTitle className="text-sm font-medium text-gray-400">Total Views</CardTitle>
-                        <Eye className="h-4 w-4 text-orange-400" />
+                        <CardTitle className="text-sm font-medium text-muted-foreground">Total Views</CardTitle>
+                        <div className="p-2 rounded-lg bg-secondary">
+                            <Eye className="h-4 w-4 text-foreground" />
+                        </div>
                     </CardHeader>
                     <CardContent>
-                        <div className="text-2xl font-bold">{stats.totalViews}</div>
-                        <p className="text-xs text-gray-500 mt-1">Across all assets</p>
+                        <div className="text-2xl font-bold text-foreground tracking-tight">{stats.totalViews}</div>
+                        <p className="text-xs font-medium text-muted-foreground mt-1">Across all assets</p>
                     </CardContent>
                 </Card>
             </div>
 
-            <div className="grid gap-8 md:grid-cols-2">
+            <div className="grid gap-6 md:grid-cols-2">
                 {/* Visualizations / Larger blocks */}
-                <Card className="col-span-1 bg-black/40 border-white/10 text-white">
+                <Card className="col-span-1 bg-card border-border text-foreground">
                     <CardHeader>
-                        <CardTitle>Recent Sales</CardTitle>
+                        <CardTitle className="text-lg font-bold">Recent Sales</CardTitle>
                     </CardHeader>
                     <CardContent>
                         {stats.recentSales.length > 0 ? (
                             <div className="space-y-4">
                                 {stats.recentSales.map((sale: any) => (
-                                    <div key={sale.id} className="flex items-center justify-between border-b border-white/5 pb-2 last:border-0">
+                                    <div key={sale.id} className="flex items-center justify-between border-b border-border/50 pb-3 last:border-0 hover:bg-white/5 p-2 rounded-lg transition-colors">
                                         <div>
-                                            <p className="font-medium text-sm text-white">{sale.source}</p>
-                                            <p className="text-xs text-gray-500">{formatDistanceToNow(new Date(sale.createdAt))} ago</p>
+                                            <p className="font-semibold text-sm text-foreground">{sale.source}</p>
+                                            <p className="text-xs font-medium text-muted-foreground">{formatDistanceToNow(new Date(sale.createdAt))} ago</p>
                                         </div>
-                                        <div className="font-bold text-green-400">+${sale.amount.toFixed(2)}</div>
+                                        <div className="font-bold text-foreground tracking-tight">+${sale.amount.toFixed(2)}</div>
                                     </div>
                                 ))}
                             </div>
                         ) : (
-                            <div className="text-center py-8 text-gray-500">
-                                <DollarSign className="w-8 h-8 mx-auto mb-2 opacity-20" />
-                                No sales yet.
+                            <div className="flex flex-col items-center justify-center py-10 text-muted-foreground">
+                                <div className="p-4 bg-white/5 rounded-full mb-3">
+                                    <DollarSign className="w-6 h-6 opacity-40" />
+                                </div>
+                                <p className="font-medium">No sales yet.</p>
                             </div>
                         )}
-                        <div className="mt-4 pt-4 border-t border-white/10">
+                        <div className="mt-4 pt-4 border-t border-border">
                             <Button variant="ghost" className="w-full text-sm hover:text-white hover:bg-white/5" asChild>
                                 <Link href="/creator/dashboard/sales">View All Sales</Link>
                             </Button>
@@ -94,27 +104,27 @@ export default async function DashboardOverviewPage() {
                     </CardContent>
                 </Card>
 
-                <Card className="col-span-1 bg-black/40 border-white/10 text-white">
+                <Card className="col-span-1 bg-card border-border text-foreground">
                     <CardHeader>
-                        <CardTitle>Recent Uploads</CardTitle>
+                        <CardTitle className="text-lg font-bold">Recent Uploads</CardTitle>
                     </CardHeader>
                     <CardContent>
                         {stats.recentUploads.length > 0 ? (
                             <div className="space-y-4">
                                 {stats.recentUploads.map((item: any) => (
-                                    <div key={item.id} className="flex items-center gap-4 border-b border-white/5 pb-2 last:border-0">
-                                        <div className="h-10 w-10 rounded bg-white/10 overflow-hidden shrink-0">
+                                    <div key={item.id} className="flex items-center gap-4 border-b border-border/50 pb-3 last:border-0 hover:bg-white/5 p-2 rounded-lg transition-colors">
+                                        <div className="h-12 w-12 rounded-lg bg-white/10 overflow-hidden shrink-0 border border-border">
                                             {item.previewUrl ? (
                                                 <img src={item.previewUrl} alt={item.title} className="h-full w-full object-cover" />
                                             ) : (
-                                                <Package className="h-5 w-5 m-auto mt-2.5 text-gray-500" />
+                                                <Package className="h-5 w-5 m-auto mt-3.5 text-gray-500" />
                                             )}
                                         </div>
                                         <div className="flex-1 min-w-0">
-                                            <p className="font-medium text-sm text-white truncate">{item.title}</p>
-                                            <p className="text-xs text-gray-500">{item.status}</p>
+                                            <p className="font-semibold text-sm text-foreground truncate">{item.title}</p>
+                                            <p className="text-xs font-medium text-muted-foreground">{item.status}</p>
                                         </div>
-                                        <div className="font-medium text-xs text-gray-400">
+                                        <div className="font-bold text-sm text-muted-foreground">
                                             {item.price > 0 ? `$${item.price}` : 'Free'}
                                         </div>
                                     </div>
@@ -125,7 +135,7 @@ export default async function DashboardOverviewPage() {
                                 <UploadPlaceholder />
                             </div>
                         )}
-                        <div className="mt-4 pt-4 border-t border-white/10">
+                        <div className="mt-4 pt-4 border-t border-border">
                             <Button variant="ghost" className="w-full text-sm hover:text-white hover:bg-white/5" asChild>
                                 <Link href="/creator/dashboard/assets">View My Assets</Link>
                             </Button>

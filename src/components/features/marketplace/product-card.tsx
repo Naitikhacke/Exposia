@@ -68,7 +68,7 @@ export function ProductCard({ product }: ProductCardProps) {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="group relative bg-white/5 border border-white/10 rounded-xl overflow-hidden hover:border-primary/50 transition-colors duration-300"
+            className="card-hover relative bg-card border border-border rounded-[16px] overflow-hidden"
         >
             {/* Image */}
             <div
@@ -89,29 +89,29 @@ export function ProductCard({ product }: ProductCardProps) {
             </div>
 
             {/* Content */}
-            <div className="p-4">
+            <div className="p-5">
                 <div className="flex justify-between items-start mb-2">
                     <div>
-                        <h3 className="font-bold text-white text-lg leading-tight mb-1 group-hover:text-primary transition-colors">
+                        <h3 className="font-semibold text-foreground text-lg leading-tight mb-1 group-hover:text-primary transition-colors">
                             {product.title}
                         </h3>
-                        <p className="text-xs text-gray-400">by {product.creator}</p>
+                        <p className="text-xs text-muted-foreground font-medium">by {product.creator}</p>
                     </div>
                 </div>
 
-                <div className="flex items-center gap-2 mb-3">
+                <div className="flex items-center gap-2 mb-4">
                     <StarRating
                         value={displayStars}
                         onChange={handleRate}
                         size="sm"
                     />
-                    <span className="text-xs text-gray-400">
+                    <span className="text-xs text-muted-foreground font-medium">
                         {avgRating.toFixed(1)} ({count})
                     </span>
                 </div>
 
-                <div className="flex items-center justify-between mt-2">
-                    <div className="text-xl font-bold text-white">
+                <div className="flex items-center justify-between mt-3 pt-4 border-t border-border/50">
+                    <div className="text-xl font-bold text-foreground tracking-tight">
                         {product.price > 0 ? `$${product.price}` : "Free"}
                     </div>
 
@@ -119,21 +119,20 @@ export function ProductCard({ product }: ProductCardProps) {
                         {product.isPurchased || product.price === 0 ? (
                             <Button
                                 size="sm"
-                                className="h-8 px-3 gap-2 text-xs bg-green-500 hover:bg-green-600 text-white"
+                                variant="secondary"
+                                className="h-8 px-4 text-xs font-semibold"
                                 onClick={handleDownload}
                             >
-                                <Download className="w-3 h-3" />
                                 Download
                             </Button>
                         ) : (
                             <Button
                                 size="sm"
-                                variant="neon"
-                                className="h-8 px-3 gap-2 text-xs"
+                                variant="default"
+                                className="h-8 px-4 text-xs font-semibold"
                                 onClick={() => window.location.href = `/checkout?itemId=${product.id}`}
                             >
-                                <ShoppingCart className="w-3 h-3" />
-                                Buy
+                                Buy Now
                             </Button>
                         )}
                     </div>

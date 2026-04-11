@@ -89,20 +89,18 @@ export default function MarketplacePage() {
                     </a>
                 </div>
 
-                {/* Featured Banner (Static for now, could be dynamic) */}
-                <div className="relative rounded-2xl overflow-hidden mb-16 border border-white/10 group">
-                    <div className="absolute inset-0 bg-gradient-to-r from-primary/20 to-purple-500/20 mix-blend-overlay" />
-                    <img
-                        src="https://images.unsplash.com/photo-1620641788421-7a1c342ea42e?q=80&w=2574&auto=format&fit=crop"
-                        alt="Featured"
-                        className="w-full h-64 md:h-80 object-cover opacity-80 group-hover:scale-105 transition-transform duration-700"
-                    />
+                {/* Featured Banner (Placeholder for curated content) */}
+                <div className="relative rounded-2xl overflow-hidden mb-16 border border-white/10 group bg-card">
+                    <div className="absolute inset-0 bg-gradient-to-r from-primary/20 to-secondary/20 mix-blend-overlay" />
+                    <div className="w-full h-64 md:h-80 bg-black/40 flex items-center justify-center">
+                         <ShoppingBag className="w-20 h-20 text-white/10" />
+                    </div>
                     <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent flex flex-col justify-end p-8 md:p-12">
                         <div className="max-w-2xl">
-                            <span className="inline-block px-3 py-1 rounded-full bg-primary text-black font-bold text-xs mb-4">FEATURED BUNDLE</span>
-                            <h2 className="text-3xl md:text-4xl font-bold text-white mb-2">The Ultimate Cyberpunk Collection</h2>
-                            <p className="text-gray-300 mb-6">Get over 500+ assets including 3D models, textures, and sound effects.</p>
-                            <Button className="bg-white text-black hover:bg-gray-200">View Bundle</Button>
+                            <span className="inline-block px-3 py-1 rounded-full bg-primary text-black font-bold text-xs mb-4">CURATED COLLECTION</span>
+                            <h2 className="text-3xl md:text-4xl font-bold text-white mb-2">Exposia Featured Assets</h2>
+                            <p className="text-gray-300 mb-6">Discover hand-picked premium assets from our top creators.</p>
+                            <Button className="bg-white text-black hover:bg-gray-200">Browse Collection</Button>
                         </div>
                     </div>
                 </div>

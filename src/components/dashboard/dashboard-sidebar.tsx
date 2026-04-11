@@ -18,8 +18,9 @@ export function DashboardSidebar() {
     return (
         <aside className="w-64 h-screen fixed left-0 top-0 bg-[#05050a] border-r border-white/5 flex flex-col z-40">
             <div className="p-6 border-b border-white/5">
-                <Link href="/" className="text-2xl font-bold tracking-tighter group relative block">
-                    <span className="relative z-10 text-white">EXPOSIA</span>
+                <Link href="/" className="flex items-center gap-2 group relative">
+                    <img src="/logo.png" alt="Exposia Logo" className="w-8 h-8 shrink-0" />
+                    <span className="text-2xl font-bold tracking-tighter relative z-10 text-white">EXPOSIA</span>
                     <span className="text-primary group-hover:text-white transition-colors duration-300">.</span>
                 </Link>
             </div>

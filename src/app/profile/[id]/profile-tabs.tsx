@@ -5,7 +5,9 @@ import { Grid, List, Box, Info } from "lucide-react";
 import { useState } from "react";
 import { PostCard } from "@/components/features/feed/post-card";
 
-export function ProfileTabs({ posts }: { posts: any[] }) {
+import { ProductCard } from "@/components/features/marketplace/product-card";
+
+export function ProfileTabs({ posts, items = [] }: { posts: any[], items?: any[] }) {
     const [activeTab, setActiveTab] = useState("feed");
 
     const tabs = [
@@ -44,26 +46,68 @@ export function ProfileTabs({ posts }: { posts: any[] }) {
             <div className="min-h-[400px]">
                 {activeTab === "feed" && (
                     <div className="max-w-2xl">
-                        {posts.map(post => (
-                            <PostCard key={post.id} post={post} />
-                        ))}
+                        {posts.length > 0 ? (
+                            posts.map(post => (
+                                <PostCard key={post.id} post={post} />
+                            ))
+                        ) : (
+                            <div className="text-center py-20 text-gray-500">
+                                <List className="w-12 h-12 mx-auto mb-4 opacity-20" />
+                                <p>No posts yet.</p>
+                            </div>
+                        )}
                     </div>
                 )}
 
                 {activeTab === "portfolio" && (
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                        {[1, 2, 3, 4, 5, 6].map((item) => (
-                            <div key={item} className="aspect-square rounded-xl bg-white/5 border border-white/10 overflow-hidden group cursor-pointer">
-                                <div className="w-full h-full bg-gradient-to-br from-primary/5 to-secondary/5 group-hover:scale-105 transition-transform duration-500" />
+                        {posts.length > 0 ? (
+                            posts.map((post) => (
+                                <div key={post.id} className="aspect-square rounded-xl bg-white/5 border border-white/10 overflow-hidden group cursor-pointer relative">
+                                    <img 
+                                        src={post.content.src} 
+                                        alt={post.title}
+                                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                    />
+                                    <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                        <p className="text-white font-bold">{post.title}</p>
+                                    </div>
+                                </div>
+                            ))
+                        ) : (
+                            <div className="col-span-full text-center py-20 text-gray-500">
+                                <Grid className="w-12 h-12 mx-auto mb-4 opacity-20" />
+                                <p>No projects in portfolio.</p>
                             </div>
-                        ))}
+                        )}
                     </div>
                 )}
 
                 {activeTab === "assets" && (
-                    <div className="text-center py-20 text-gray-500">
-                        <Box className="w-12 h-12 mx-auto mb-4 opacity-20" />
-                        <p>No assets listed yet.</p>
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        {items.length > 0 ? (
+                            items.map((item) => (
+                                <ProductCard 
+                                    key={item.id} 
+                                    product={{
+                                        id: item.id,
+                                        title: item.title,
+                                        creator: item.creator.name,
+                                        price: item.price,
+                                        rating: item.averageRating,
+                                        totalRatingsCount: item.totalRatingsCount,
+                                        image: item.previewUrl,
+                                        category: item.category,
+                                        isPurchased: true // Creator always has access
+                                    }} 
+                                />
+                            ))
+                        ) : (
+                            <div className="col-span-full text-center py-20 text-gray-500">
+                                <Box className="w-12 h-12 mx-auto mb-4 opacity-20" />
+                                <p>No assets listed yet.</p>
+                            </div>
+                        )}
                     </div>
                 )}
 

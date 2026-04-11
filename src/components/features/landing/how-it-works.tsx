@@ -31,7 +31,7 @@ const steps = [
 
 export function HowItWorks() {
     return (
-        <section className="py-32 px-6 md:px-12 max-w-7xl mx-auto relative z-10">
+        <section id="how-it-works" className="py-32 px-6 md:px-12 max-w-7xl mx-auto relative z-10">
             <div className="text-center mb-20">
                 <motion.h2
                     initial={{ opacity: 0, y: 20 }}

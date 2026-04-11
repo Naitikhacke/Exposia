@@ -19,9 +19,12 @@ export function CreatorSidebar() {
     return (
         <div className="flex grow flex-col gap-y-5 overflow-y-auto border-r border-white/10 bg-black/50 px-6 pb-4 w-64 min-h-screen fixed left-0 top-0 pt-20 backdrop-blur-xl">
             <div className="flex h-16 shrink-0 items-center">
-                <span className="text-xl font-bold bg-gradient-to-r from-blue-400 to-purple-600 bg-clip-text text-transparent">
-                    Creator Studio
-                </span>
+                <div className="flex items-center gap-2">
+                    <img src="/logo.png" alt="Exposia Logo" className="w-8 h-8 shrink-0" />
+                    <span className="text-xl font-bold bg-gradient-to-r from-blue-400 to-purple-600 bg-clip-text text-transparent">
+                        Creator Studio
+                    </span>
+                </div>
             </div>
             <nav className="flex flex-1 flex-col">
                 <ul role="list" className="flex flex-1 flex-col gap-y-7">

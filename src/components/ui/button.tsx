@@ -8,17 +8,17 @@ const buttonVariants = cva(
     {
         variants: {
             variant: {
-                default: "bg-primary text-primary-foreground hover:bg-primary/90 shadow-[0_0_15px_rgba(0,240,255,0.5)]",
+                default: "bg-gradient-to-b from-primary/90 to-primary text-primary-foreground hover:from-primary hover:to-primary/90 hover:-translate-y-[1px] shadow-[0_2px_10px_rgba(167,139,250,0.2)] hover:shadow-[0_4px_16px_rgba(167,139,250,0.3)] transition-all duration-200 border border-primary/20",
                 destructive:
                     "bg-destructive text-destructive-foreground hover:bg-destructive/90",
                 outline:
-                    "border border-input bg-background hover:bg-accent hover:text-accent-foreground",
+                    "border border-border bg-transparent hover:bg-secondary hover:text-foreground transition-all duration-200",
                 secondary:
-                    "bg-secondary text-secondary-foreground hover:bg-secondary/80",
-                ghost: "hover:bg-accent hover:text-accent-foreground",
+                    "bg-secondary text-secondary-foreground hover:bg-secondary/80 outline outline-1 outline-transparent hover:outline-border transition-all duration-200",
+                ghost: "hover:bg-secondary hover:text-foreground transition-all duration-200",
                 link: "text-primary underline-offset-4 hover:underline",
-                glass: "glass hover:bg-white/10 text-white border border-white/10",
-                neon: "border border-primary text-primary hover:bg-primary hover:text-black shadow-[0_0_10px_rgba(0,240,255,0.3)] hover:shadow-[0_0_20px_rgba(0,240,255,0.6)] transition-all duration-300",
+                glass: "bg-card/40 backdrop-blur-md hover:bg-card text-foreground border border-border transition-all duration-200 shadow-sm",
+                neon: "bg-gradient-to-b from-primary/90 to-primary text-primary-foreground hover:from-primary hover:to-primary/90 hover:-translate-y-[1px] shadow-[0_2px_10px_rgba(167,139,250,0.2)] hover:shadow-[0_4px_16px_rgba(167,139,250,0.3)] transition-all duration-200 border border-primary/20",
             },
             size: {
                 default: "h-10 px-4 py-2",

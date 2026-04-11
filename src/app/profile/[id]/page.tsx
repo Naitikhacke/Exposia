@@ -27,7 +27,8 @@ export default async function ProfilePage({ params }: { params: Promise<{ id: st
                 select: {
                     followedBy: true,
                     following: true,
-                    projects: true
+                    projects: true,
+                    items: true
                 }
             },
             followedBy: {
@@ -49,30 +50,61 @@ export default async function ProfilePage({ params }: { params: Promise<{ id: st
         notFound();
     }
 
-    const projects = await prisma.project.findMany({
-        where: { userId: user.id },
-        orderBy: { createdAt: 'desc' }
-    });
+    // Fetch both Projects (Feed posts) and Items (Marketplace assets)
+    const [projects, items] = await Promise.all([
+        prisma.project.findMany({
+            where: { userId: user.id },
+            include: {
+                _count: {
+                    select: { likes: true }
+                }
+            },
+            orderBy: { createdAt: 'desc' }
+        }),
+        prisma.item.findMany({
+            where: { creatorId: user.id },
+            orderBy: { createdAt: 'desc' }
+        })
+    ]);
 
-    // Transform projects to match PostCard props format if needed
+    // Fetch current user likes to show correct state in Feed/Portfolio
+    const userLikes = payload?.userId ? await prisma.like.findMany({
+        where: { userId: payload.userId as string },
+        select: { projectId: true }
+    }) : [];
+    const likedProjectIds = new Set(userLikes.map(l => l.projectId));
+
+    // Transform projects to match PostCard props format
     const profilePosts = projects.map(project => ({
         id: project.id,
         creator: {
             id: user.id,
             name: `${user.firstName} ${user.lastName}`,
             role: user.role || "Creator",
-            avatar: "https://github.com/shadcn.png"
+            avatar: `https://api.dicebear.com/7.x/avataaars/svg?seed=${user.id}`
         },
         content: {
             type: "image" as const,
-            src: project.imageUrl || "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=2564&auto=format&fit=crop",
+            src: project.imageUrl || "/logo.png",
             aspectRatio: "video"
         },
         title: project.title,
         description: project.description,
-        tags: user.skills ? user.skills.split(',').slice(0, 3) : ["StartUp"],
-        stats: { likes: 0 } // Real stats can be added later
+        tags: user.skills ? user.skills.split(',').slice(0, 3) : ["Project"],
+        stats: { likes: project._count.likes },
+        isLiked: likedProjectIds.has(project.id)
     }));
+
+    // Transform items to match a similar format or pass as is
+    const profileItems = items.map(item => ({
+        ...item,
+        creator: {
+            name: `${user.firstName} ${user.lastName}`,
+            avatar: `https://api.dicebear.com/7.x/avataaars/svg?seed=${user.id}`
+        }
+    }));
+
+    const totalPosts = user._count.projects + user._count.items;
 
     const isOwnProfile = currentUserId === user.id;
 
@@ -85,11 +117,7 @@ export default async function ProfilePage({ params }: { params: Promise<{ id: st
             {/* Banner */}
             <div className="h-64 md:h-80 w-full relative overflow-hidden">
                 <div className="absolute inset-0 bg-gradient-to-r from-primary/20 to-secondary/20" />
-                <img
-                    src="https://images.unsplash.com/photo-1550684848-fac1c5b4e853?q=80&w=2670&auto=format&fit=crop"
-                    alt="Banner"
-                    className="w-full h-full object-cover opacity-60"
-                />
+                <div className="w-full h-full bg-zinc-900/50 backdrop-blur-3xl" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black to-transparent" />
             </div>
 
@@ -99,7 +127,7 @@ export default async function ProfilePage({ params }: { params: Promise<{ id: st
                     <div className="w-32 h-32 md:w-40 md:h-40 rounded-full p-1 bg-black relative z-10">
                         <div className="w-full h-full rounded-full overflow-hidden border-4 border-black bg-black">
                             <img
-                                src="https://github.com/shadcn.png"
+                                src={`https://api.dicebear.com/7.x/avataaars/svg?seed=${user.id}`}
                                 alt="Profile"
                                 className="w-full h-full object-cover"
                             />
@@ -136,7 +164,7 @@ export default async function ProfilePage({ params }: { params: Promise<{ id: st
                         <div className="flex gap-6 text-sm">
                             <div><span className="font-bold text-white">{user._count.followedBy}</span> <span className="text-gray-500">Followers</span></div>
                             <div><span className="font-bold text-white">{user._count.following}</span> <span className="text-gray-500">Following</span></div>
-                            <div><span className="font-bold text-white">{user._count.projects}</span> <span className="text-gray-500">Projects</span></div>
+                            <div><span className="font-bold text-white">{totalPosts}</span> <span className="text-gray-500">Posts</span></div>
                         </div>
                     </div>
 
@@ -156,7 +184,7 @@ export default async function ProfilePage({ params }: { params: Promise<{ id: st
                 </div>
 
                 {/* Tabs - Client Component */}
-                <ProfileTabs posts={profilePosts as any} />
+                <ProfileTabs posts={profilePosts as any} items={profileItems as any} />
             </div>
         </main>
     );

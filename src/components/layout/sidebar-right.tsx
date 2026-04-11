@@ -1,84 +1,102 @@
-"use client";
-
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Hash, Sparkles, TrendingUp } from "lucide-react";
+import { ArrowRight, Hash, Sparkles, TrendingUp, Activity, Flame } from "lucide-react";
 import Link from "next/link";
 
-export function RightSidebar() {
-    const suggestedCreators = [
-        { name: "Sarah Art", role: "Illustrator", img: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop" },
-        { name: "Mike 3D", role: "3D Modeler", img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop" },
-        { name: "Elena UI", role: "Product Designer", img: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop" },
-    ];
+interface RightSidebarProps {
+    activity?: {
+        newProjects: number;
+        newCreators: number;
+    };
+    trendingProjects?: any[];
+    trendingTags?: string[];
+}
 
-    const trendingTags = ["#Cyberpunk", "#Glassmorphism", "#Blender3D", "#ReactJS", "#AbstractArt"];
+export function RightSidebar({ activity, trendingProjects, trendingTags }: RightSidebarProps) {
+    const projects = trendingProjects || [];
+    const tags = trendingTags || [];
 
     return (
-        <aside className="hidden xl:block w-80 fixed right-0 top-16 bottom-0 p-6 overflow-y-auto border-l border-white/5 bg-black/50 backdrop-blur-sm z-40">
-            <div className="space-y-8">
+        <aside className="w-full h-full pb-10">
+            <div className="space-y-6">
 
-                {/* Suggested Creators */}
+                {/* Trending Projects Panel */}
                 <div className="glass rounded-2xl p-5">
                     <div className="flex items-center justify-between mb-4">
-                        <h3 className="font-bold text-white flex items-center gap-2">
-                            <Sparkles className="w-4 h-4 text-primary" />
-                            Suggested
+                        <h3 className="font-bold text-white flex items-center gap-2 text-sm">
+                            <Flame className="w-4 h-4 text-orange-500" />
+                            Trending Projects
                         </h3>
-                        <Link href="/explore" className="text-xs text-primary hover:text-white transition-colors">View All</Link>
+                        <Link href="/explore?filter=trending" className="text-[11px] text-primary hover:text-white transition-colors">See All</Link>
                     </div>
 
-                    <div className="space-y-4">
-                        {suggestedCreators.map((creator, i) => (
-                            <div key={i} className="flex items-center justify-between group">
-                                <div className="flex items-center gap-3">
-                                    <div className="w-10 h-10 rounded-full overflow-hidden border border-white/10">
-                                        <img src={creator.img} alt={creator.name} className="w-full h-full object-cover" />
+                    <div className="space-y-3">
+                        {projects.length > 0 ? (
+                            projects.map((project, i) => (
+                                <Link href={`/project/${project.id}`} key={i} className="flex items-center gap-3 group">
+                                    <div className="w-12 h-12 rounded-lg overflow-hidden border border-border group-hover:border-primary/50 transition-colors shrink-0">
+                                        <img src={project.img} alt={project.title} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" />
                                     </div>
-                                    <div>
-                                        <p className="text-sm font-medium text-white group-hover:text-primary transition-colors">{creator.name}</p>
-                                        <p className="text-xs text-gray-500">{creator.role}</p>
+                                    <div className="min-w-0 flex-1">
+                                        <p className="text-sm font-semibold text-white group-hover:text-primary transition-colors truncate">{project.title}</p>
+                                        <p className="text-[11px] text-gray-500 truncate">{project.creator}</p>
                                     </div>
-                                </div>
-                                <Button variant="ghost" size="sm" className="h-8 w-8 p-0 rounded-full hover:bg-primary/20 hover:text-primary">
-                                    <ArrowRight className="w-4 h-4" />
-                                </Button>
-                            </div>
-                        ))}
+                                </Link>
+                            ))
+                        ) : (
+                            <p className="text-xs text-gray-500 italic">No trending projects yet.</p>
+                        )}
                     </div>
                 </div>
 
                 {/* Trending Tags */}
                 <div className="glass rounded-2xl p-5">
                     <div className="flex items-center justify-between mb-4">
-                        <h3 className="font-bold text-white flex items-center gap-2">
-                            <TrendingUp className="w-4 h-4 text-secondary" />
-                            Trending
+                        <h3 className="font-bold text-white flex items-center gap-2 text-sm">
+                            <Hash className="w-4 h-4 text-secondary" />
+                            Trending Tags
                         </h3>
                     </div>
 
                     <div className="flex flex-wrap gap-2">
-                        {trendingTags.map((tag, i) => (
-                            <span
-                                key={i}
-                                className="px-3 py-1.5 rounded-full bg-white/5 border border-white/5 text-xs text-gray-300 hover:border-primary/50 hover:text-primary hover:bg-primary/5 cursor-pointer transition-all"
-                            >
-                                {tag}
-                            </span>
-                        ))}
+                        {tags.length > 0 ? (
+                            tags.map((tag, i) => (
+                                <span
+                                    key={i}
+                                    className="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs text-gray-300 hover:border-primary hover:text-primary hover:bg-primary/10 hover:-translate-y-0.5 cursor-pointer transition-all duration-200 shadow-sm"
+                                >
+                                    {tag}
+                                </span>
+                            ))
+                        ) : (
+                            <p className="text-xs text-gray-500 italic">No trending tags yet.</p>
+                        )}
                     </div>
                 </div>
 
-                {/* Recommended Assets */}
-                <div className="glass rounded-2xl p-5 relative overflow-hidden">
-                    <div className="absolute inset-0 bg-gradient-to-br from-secondary/20 to-transparent opacity-50" />
-                    <div className="relative z-10">
-                        <h3 className="font-bold text-white mb-2">Premium Assets</h3>
-                        <p className="text-xs text-gray-400 mb-4">Upgrade your workflow with curated 3D models and UI kits.</p>
-                        <Link href="/marketplace">
-                            <Button variant="neon" size="sm" className="w-full text-xs h-8">
-                                Browse Marketplace
-                            </Button>
-                        </Link>
+                {/* Platform Activity Panel */}
+                <div className="glass rounded-2xl p-5">
+                    <div className="flex items-center justify-between mb-4">
+                        <h3 className="font-bold text-white flex items-center gap-2 text-sm">
+                            <Activity className="w-4 h-4 text-green-400" />
+                            Platform Activity
+                        </h3>
+                    </div>
+                    
+                    <div className="space-y-3">
+                        <div className="flex items-start gap-3">
+                            <div className="w-2 h-2 rounded-full bg-primary mt-1.5 shrink-0 animate-pulse" />
+                            <div>
+                                <p className="text-sm text-gray-300">{activity?.newProjects || 0} new projects uploaded today</p>
+                                <p className="text-[10px] text-gray-500 mt-0.5">Updated just now</p>
+                            </div>
+                        </div>
+                        <div className="flex items-start gap-3">
+                            <div className="w-2 h-2 rounded-full bg-secondary mt-1.5 shrink-0" />
+                            <div>
+                                <p className="text-sm text-gray-300">{activity?.newCreators || 0} new creators joined</p>
+                                <p className="text-[10px] text-gray-500 mt-0.5">Updated just now</p>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
