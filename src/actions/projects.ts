@@ -27,6 +27,7 @@ export async function getProjectById(id: string) {
         if (!project) return null;
 
         // Check ownership
+        const session = await getSession();
         const typedSession = session as { "userId"?: string } | null | undefined;
         const currentUserId = typedSession?.userId;
 
