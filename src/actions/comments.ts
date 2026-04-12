@@ -11,13 +11,12 @@ const COOLDOWN_SECONDS = 30;
 export async function createComment(projectId: string, content: string, parentId?: string) {
     const session = await getSession();
 
-    // @ts-ignore
-    if (!session?.userId) {
+    const typedSession = session as { "userId"?: string } | null | undefined;
+    if (!typedSession?.userId) {
         return { error: 'Unauthorized' };
     }
 
-    // @ts-ignore
-    const userId = session.userId as string;
+    const userId = typedSession.userId as string;
 
     // 1. Validation
     if (!content || content.trim().length === 0) return { error: 'Comment cannot be empty' };
@@ -126,10 +125,9 @@ export async function getProjectComments(projectId: string) {
 
 export async function deleteComment(commentId: string) {
     const session = await getSession();
-    // @ts-ignore
-    if (!session?.userId) return { error: 'Unauthorized' };
-    // @ts-ignore
-    const userId = session.userId as string;
+    const typedSession = session as { "userId"?: string } | null | undefined;
+    if (!typedSession?.userId) return { error: 'Unauthorized' };
+    const userId = typedSession.userId as string;
 
     try {
         const comment = await prisma.comment.findUnique({

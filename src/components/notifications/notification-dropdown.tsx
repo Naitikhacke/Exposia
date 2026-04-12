@@ -32,8 +32,7 @@ export function NotificationDropdown({ onClose, onRead }: NotificationDropdownPr
     useEffect(() => {
         const load = async () => {
             const data = await fetchNotifications();
-            // @ts-ignore
-            setNotifications(data);
+            setNotifications(data as unknown as Notification[]);
             setLoading(false);
         };
         load();

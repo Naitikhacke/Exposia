@@ -99,7 +99,7 @@ export function UploadAssetForm() {
                             className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
                             onChange={handleFileChange}
                             multiple={uploadType === "3d_asset"}
-                            // @ts-ignore
+                            // @ts-expect-error - webkitdirectory is standard but not in React types
                             webkitdirectory={uploadType === "3d_asset" ? "" : undefined}
                             accept={
                                 uploadType === "image" ? "image/*" :

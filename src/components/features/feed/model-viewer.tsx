@@ -14,39 +14,38 @@ interface ModelViewerProps {
     autoRotate?: boolean;
 }
 
+function GltfModel({ src }: { src: string }) {
+    const { scene } = useGLTF(src);
+    return <primitive object={scene} />;
+}
+
+function ObjModel({ src, mtlSrc }: { src: string, mtlSrc: string }) {
+    // Try to load material first
+    const materials = useLoader(MTLLoader, mtlSrc, (loader) => {
+        loader.setResourcePath(src.substring(0, src.lastIndexOf('/') + 1));
+    }, (error) => {
+        console.warn("MTL not found or failed:", error);
+    });
+
+    const obj = useLoader(OBJLoader, src, (loader) => {
+        if (materials) {
+            materials.preload();
+            loader.setMaterials(materials);
+        }
+    });
+
+    return <primitive object={obj} />;
+}
+
 function Model({ src }: { src: string }) {
-    // Basic extension check
     const isObj = src.toLowerCase().endsWith(".obj");
     const isGltf = src.toLowerCase().endsWith(".gltf") || src.toLowerCase().endsWith(".glb");
 
-    // Standard GLTF/GLB
-    if (isGltf) {
-        const { scene } = useGLTF(src);
-        return <primitive object={scene} />;
-    }
-
-    // OBJ Handling
+    if (isGltf) return <GltfModel src={src} />;
+    
     if (isObj) {
-        // We try to find a matching .mtl file in the same directory by replacing extension
-        // This is a naive guesswork but works for standard pair uploads.
         const mtlSrc = src.replace(/\.obj$/i, ".mtl");
-
-        // Try to load material first
-        const materials = useLoader(MTLLoader, mtlSrc, (loader) => {
-            loader.setResourcePath(src.substring(0, src.lastIndexOf('/') + 1));
-        }, (error) => {
-            // If MTL load fails, standard OBJ load will proceed without material
-            console.warn("MTL not found or failed:", error);
-        });
-
-        const obj = useLoader(OBJLoader, src, (loader) => {
-            if (materials) {
-                materials.preload();
-                loader.setMaterials(materials);
-            }
-        });
-
-        return <primitive object={obj} />;
+        return <ObjModel src={src} mtlSrc={mtlSrc} />;
     }
 
     return null;

@@ -16,14 +16,18 @@ export function CommentSection({ projectId, currentUser, projectOwnerId }: Comme
     const [comments, setComments] = useState<any[]>([]);
     const [loading, setLoading] = useState(true);
 
-    const loadComments = async () => {
-        const result = await getProjectComments(projectId);
-        setComments(result.comments || []);
-        setLoading(false);
-    };
-
     useEffect(() => {
-        loadComments();
+        let mounted = true;
+        const fetchComments = async () => {
+            // Only set loading if it's already false to prevent unnecessary renders, though it starts true.
+            const result = await getProjectComments(projectId);
+            if (mounted) {
+                setComments(result.comments || []);
+                setLoading(false);
+            }
+        };
+        fetchComments();
+        return () => { mounted = false; };
     }, [projectId]);
 
     const handleNewComment = (newComment: any) => {

@@ -52,8 +52,8 @@ export function UploadModal({ isOpen, onClose }: UploadModalProps) {
 
             for (let i = 0; i < files.length; i++) {
                 const file = files[i];
-                // @ts-ignore
-                const relativePath = file.webkitRelativePath || file.name;
+                const fileWithProp = file as File & { webkitRelativePath?: string };
+                const relativePath = fileWithProp.webkitRelativePath || file.name;
                 const safePath = relativePath.replace(/[^a-zA-Z0-9.\-_]/g, '_');
                 const cloudPath = `${uniqueFolder}/${safePath}`;
 
@@ -172,7 +172,7 @@ export function UploadModal({ isOpen, onClose }: UploadModalProps) {
                                 className="hidden"
                                 onChange={handleFileChange}
                                 multiple={selectedType === '3d_asset'}
-                                // @ts-ignore - webkitdirectory is standard but not in React types
+                                // @ts-expect-error - webkitdirectory is standard but not in React types
                                 webkitdirectory={selectedType === '3d_asset' ? "" : undefined}
                                 accept={
                                     selectedType === '3d' ? ".glb,.gltf" :

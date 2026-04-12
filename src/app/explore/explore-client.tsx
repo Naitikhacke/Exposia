@@ -43,9 +43,8 @@ export function ExploreClient({ user, initialPosts }: ExploreClientProps) {
         { name: "Top Rated", icon: Trophy },
     ];
 
-    const posts = initialPosts || [];
-
     const filteredPosts = useMemo(() => {
+        const posts = initialPosts || [];
         return posts.filter(post => {
             const matchesSearch = post.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
                 post.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -60,7 +59,7 @@ export function ExploreClient({ user, initialPosts }: ExploreClientProps) {
 
             return matchesSearch && matchesFilter;
         });
-    }, [searchQuery, activeFilter]);
+    }, [searchQuery, activeFilter, initialPosts]);
 
     return (
         <main className="min-h-screen bg-background text-foreground">

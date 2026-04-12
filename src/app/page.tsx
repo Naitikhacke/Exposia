@@ -54,6 +54,7 @@ export default async function Home() {
   });
 
   // Fetch platform activity
+  // eslint-disable-next-line react-hooks/purity
   const last24h = new Date(Date.now() - 24 * 60 * 60 * 1000);
   const [newProjectsCount, newUsersCount, realTrendingProjects] = await Promise.all([
     prisma.project.count({

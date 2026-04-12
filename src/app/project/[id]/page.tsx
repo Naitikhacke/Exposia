@@ -16,8 +16,8 @@ export default async function ProjectPage({
         notFound();
     }
 
-    // @ts-ignore
-    const currentUser = session?.userId ? { id: session.userId as string } : null;
+    const typedSession = session as { "userId"?: string } | null | undefined;
+    const currentUser = typedSession?.userId ? { id: typedSession.userId as string } : null;
 
     return <ProjectViewer project={project} currentUser={currentUser} />;
 }

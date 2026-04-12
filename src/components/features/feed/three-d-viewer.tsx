@@ -88,7 +88,13 @@ function AutoCenter({ children }: { children: ReactNode }) {
     return <group ref={group}>{children}</group>;
 }
 
-function Model({ src }: { src: string }) {
+function GltfModel({ src }: { src: string }) {
+    const { scene } = useGLTF(src);
+    const clonedScene = useMemo(() => scene.clone(true), [scene]);
+    return <primitive object={clonedScene} />;
+}
+
+function ObjModel({ src, mtlSrc }: { src: string, mtlSrc: string }) {
     const manager = useMemo(() => {
         const m = new THREE.LoadingManager();
         m.setURLModifier((url) => {
@@ -98,36 +104,36 @@ function Model({ src }: { src: string }) {
         return m;
     }, []);
 
+    const path = src.substring(0, src.lastIndexOf('/') + 1);
+
+    const materials = useLoader(MTLLoader, mtlSrc, (loader) => {
+        loader.manager = manager;
+        loader.setResourcePath(path);
+    });
+
+    const obj = useLoader(OBJLoader, src, (loader) => {
+        loader.manager = manager;
+        if (materials) {
+            materials.preload();
+            loader.setMaterials(materials as any);
+        }
+    });
+
+    const clonedObj = useMemo(() => obj.clone(true), [obj]);
+    return <primitive object={clonedObj} />;
+}
+
+function Model({ src }: { src: string }) {
     const isObj = src.toLowerCase().endsWith(".obj");
     const isGltf = src.toLowerCase().endsWith(".gltf") || src.toLowerCase().endsWith(".glb");
 
     if (isGltf) {
-        const { scene } = useGLTF(src);
-        // Clone the scene so multiple instances don't share and steal the object
-        const clonedScene = useMemo(() => scene.clone(true), [scene]);
-        return <primitive object={clonedScene} />;
+        return <GltfModel src={src} />;
     }
 
     if (isObj) {
-        const path = src.substring(0, src.lastIndexOf('/') + 1);
         const mtlSrc = src.replace(/\.obj$/i, ".mtl");
-
-        const materials = useLoader(MTLLoader, mtlSrc, (loader) => {
-            loader.manager = manager;
-            loader.setResourcePath(path);
-        });
-
-        const obj = useLoader(OBJLoader, src, (loader) => {
-            loader.manager = manager;
-            if (materials) {
-                materials.preload();
-                loader.setMaterials(materials as any);
-            }
-        });
-
-        // Clone the obj so multiple instances don't share and steal the object
-        const clonedObj = useMemo(() => obj.clone(true), [obj]);
-        return <primitive object={clonedObj} />;
+        return <ObjModel src={src} mtlSrc={mtlSrc} />;
     }
     return null;
 }

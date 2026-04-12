@@ -27,10 +27,8 @@ export async function getProjectById(id: string) {
         if (!project) return null;
 
         // Check ownership
-        const session = await getSession();
-        // session.userId is inside the payload
-        // @ts-ignore
-        const currentUserId = session?.userId;
+        const typedSession = session as { "userId"?: string } | null | undefined;
+        const currentUserId = typedSession?.userId;
 
         const isOwner = currentUserId === project.userId;
 
@@ -63,9 +61,10 @@ export async function getProjectById(id: string) {
 
 export async function toggleLike(projectId: string) {
     const session = await getSession();
-    if (!session?.userId) return { error: 'Unauthorized' };
+    const typedSession = session as { "userId"?: string } | null | undefined;
+    if (!typedSession?.userId) return { error: 'Unauthorized' };
 
-    const userId = session.userId as string;
+    const userId = typedSession.userId as string;
 
     try {
         const existingLike = await prisma.like.findUnique({

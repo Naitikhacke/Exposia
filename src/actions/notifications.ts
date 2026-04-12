@@ -5,13 +5,12 @@ import { getSession } from '@/lib/session';
 
 export async function fetchNotifications() {
     const session = await getSession();
-    // @ts-ignore
-    if (!session?.userId) return [];
+    const typedSession = session as { "userId"?: string } | null | undefined;
+    if (!typedSession?.userId) return [];
 
     try {
         const notifications = await prisma.notification.findMany({
-            // @ts-ignore
-            where: { receiverId: session.userId },
+            where: { receiverId: typedSession.userId },
             orderBy: { createdAt: 'desc' },
             take: 20,
             include: {
@@ -34,14 +33,13 @@ export async function fetchNotifications() {
 
 export async function getUnreadCount() {
     const session = await getSession();
-    // @ts-ignore
-    if (!session?.userId) return 0;
+    const typedSession = session as { "userId"?: string } | null | undefined;
+    if (!typedSession?.userId) return 0;
 
     try {
         const count = await prisma.notification.count({
             where: {
-                // @ts-ignore
-                receiverId: session.userId,
+                receiverId: typedSession.userId,
                 isRead: false
             }
         });
@@ -53,8 +51,8 @@ export async function getUnreadCount() {
 
 export async function markNotificationRead(id: string) {
     const session = await getSession();
-    // @ts-ignore
-    if (!session?.userId) return { error: 'Unauthorized' };
+    const typedSession = session as { "userId"?: string } | null | undefined;
+    if (!typedSession?.userId) return { error: 'Unauthorized' };
 
     try {
         await prisma.notification.update({
@@ -69,14 +67,13 @@ export async function markNotificationRead(id: string) {
 
 export async function markAllRead() {
     const session = await getSession();
-    // @ts-ignore
-    if (!session?.userId) return { error: 'Unauthorized' };
+    const typedSession = session as { "userId"?: string } | null | undefined;
+    if (!typedSession?.userId) return { error: 'Unauthorized' };
 
     try {
         await prisma.notification.updateMany({
             where: {
-                // @ts-ignore
-                receiverId: session.userId,
+                receiverId: typedSession.userId,
                 isRead: false
             },
             data: { isRead: true }
