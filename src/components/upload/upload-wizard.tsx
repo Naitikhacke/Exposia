@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button"
 import { ChevronLeft, ChevronRight } from "lucide-react"
 import { createItem } from "@/actions/marketplace"
 import { useRouter } from "next/navigation"
+import { supabaseClient } from "@/lib/supabaseClient"
 
 export interface UploadState {
     assetType: string
@@ -59,10 +60,41 @@ export default function UploadWizard() {
         setIsPublishing(true)
 
         try {
+            let assetUrl = "";
+            let previewUrl = "";
+            const uniqueFolder = `${Date.now()}-${Math.round(Math.random() * 1e9)}`;
+
+            if (data.assetFile) {
+                const assetPath = `${uniqueFolder}/${data.assetFile.name.replace(/[^a-zA-Z0-9.\-_]/g, '_')}`;
+                const { error: assetError } = await supabaseClient.storage
+                    .from('protected_assets')
+                    .upload(assetPath, data.assetFile, { cacheControl: '3600', upsert: false });
+                
+                if (assetError) throw new Error("Failed to upload asset: " + assetError.message);
+                
+                // For protected assets, we just pass the path so we can generate signed URLs later
+                assetUrl = assetPath; 
+            }
+
+            if (data.previewFile) {
+                const previewPath = `${uniqueFolder}/preview_${data.previewFile.name.replace(/[^a-zA-Z0-9.\-_]/g, '_')}`;
+                const { error: previewError } = await supabaseClient.storage
+                    .from('public_assets')
+                    .upload(previewPath, data.previewFile, { cacheControl: '3600', upsert: false });
+                
+                if (previewError) throw new Error("Failed to upload preview: " + previewError.message);
+                
+                const { data: publicUrlData } = supabaseClient.storage
+                    .from('public_assets')
+                    .getPublicUrl(previewPath);
+                    
+                previewUrl = publicUrlData.publicUrl;
+            }
+
             const formData = new FormData()
             formData.append("assetType", data.assetType)
-            if (data.assetFile) formData.append("assetFile", data.assetFile)
-            if (data.previewFile) formData.append("previewFile", data.previewFile)
+            formData.append("assetUrl", assetUrl)
+            formData.append("previewUrl", previewUrl)
             formData.append("title", data.title)
             formData.append("description", data.description)
             formData.append("category", data.category)

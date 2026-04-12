@@ -5,6 +5,7 @@ import { X, Upload, Image as ImageIcon, Video, Box, Eye } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
 import { createPost } from "@/actions/upload";
+import { supabaseClient } from "@/lib/supabaseClient";
 
 interface UploadModalProps {
     isOpen: boolean;
@@ -45,20 +46,40 @@ export function UploadModal({ isOpen, onClose }: UploadModalProps) {
         if (!files || files.length === 0) return;
         setIsLoading(true);
 
-        const formData = new FormData();
-
-        // Append all files
-        for (let i = 0; i < files.length; i++) {
-            formData.append("file", files[i]);
-        }
-
-        formData.append("title", title);
-        formData.append("description", description);
-        formData.append("tags", tags);
-        formData.append("type", selectedType);
-        if (price) formData.append("price", price);
-
         try {
+            const uploadedUrls: { name: string, url: string }[] = [];
+            const uniqueFolder = `${Date.now()}-${Math.round(Math.random() * 1e9)}`;
+
+            for (let i = 0; i < files.length; i++) {
+                const file = files[i];
+                // @ts-ignore
+                const relativePath = file.webkitRelativePath || file.name;
+                const safePath = relativePath.replace(/[^a-zA-Z0-9.\-_]/g, '_');
+                const cloudPath = `${uniqueFolder}/${safePath}`;
+
+                const { data, error } = await supabaseClient.storage
+                    .from('public_assets')
+                    .upload(cloudPath, file, { cacheControl: '3600', upsert: false });
+
+                if (error) {
+                    throw new Error(`Upload failed for ${file.name}: ${error.message}`);
+                }
+
+                const { data: urlData } = supabaseClient.storage
+                    .from('public_assets')
+                    .getPublicUrl(cloudPath);
+
+                uploadedUrls.push({ name: file.name, url: urlData.publicUrl });
+            }
+
+            const formData = new FormData();
+            formData.append("uploadedUrls", JSON.stringify(uploadedUrls));
+            formData.append("title", title);
+            formData.append("description", description);
+            formData.append("tags", tags);
+            formData.append("type", selectedType);
+            if (price) formData.append("price", price);
+
             const result = await createPost(formData);
 
             if (result?.success) {
@@ -72,9 +93,11 @@ export function UploadModal({ isOpen, onClose }: UploadModalProps) {
                 setPrice("");
             } else {
                 console.error(result?.error);
+                alert("Upload failed: " + result?.error);
             }
         } catch (error) {
             console.error(error);
+            alert("An error occurred while publishing. Please try again.");
         } finally {
             setIsLoading(false);
         }

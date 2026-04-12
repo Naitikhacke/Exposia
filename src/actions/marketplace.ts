@@ -3,8 +3,6 @@
 import { prisma } from "@/lib/prisma"
 import { getSession } from "@/lib/session"
 import { revalidatePath } from "next/cache"
-import { writeFile } from "fs/promises"
-import { join } from "path"
 import { generateSignedToken } from "@/lib/protection"
 
 // --- Configuration ---
@@ -27,28 +25,14 @@ export async function createItem(formData: FormData) {
     const price = isPaid && priceStr ? parseFloat(priceStr) : 0
     const status = formData.get("status") as string || "published"
 
-    const assetFile = formData.get("assetFile") as File
-    const previewFile = formData.get("previewFile") as File
+    const assetUrl = formData.get("assetUrl") as string
+    let previewUrl = formData.get("previewUrl") as string
 
-    if (!assetFile || !title) {
+    if (!assetUrl || !title) {
         return { error: "Missing required fields" }
     }
 
-    // Save Asset File (Protected)
-    const assetBuffer = Buffer.from(await assetFile.arrayBuffer())
-    const assetFileName = `${Date.now()}-${assetFile.name.replace(/\s/g, '_')}`
-    const assetPath = join(process.cwd(), "local-storage", "protected", assetFileName)
-    await writeFile(assetPath, assetBuffer)
-
-    // Save Preview File (Public)
-    let previewUrl = ""
-    if (previewFile) {
-        const previewBuffer = Buffer.from(await previewFile.arrayBuffer())
-        const previewFileName = `${Date.now()}-preview-${previewFile.name.replace(/\s/g, '_')}`
-        const previewPath = join(process.cwd(), "public", "uploads", "previews", previewFileName)
-        await writeFile(previewPath, previewBuffer)
-        previewUrl = `/uploads/previews/${previewFileName}`
-    } else {
+    if (!previewUrl) {
         previewUrl = "/placeholder-preview.jpg"
     }
 
@@ -64,7 +48,7 @@ export async function createItem(formData: FormData) {
                 isPaid,
                 price: isPaid ? price : 0,
                 status,
-                assetUrl: assetFileName,
+                assetUrl: assetUrl,
                 previewUrl,
                 currency: "USD",
                 licenseCommercial: false,
