@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { X, Upload, Image as ImageIcon, Video, Box, Eye } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
+import { createPost } from "@/actions/upload";
 
 interface UploadModalProps {
     isOpen: boolean;
@@ -58,7 +59,6 @@ export function UploadModal({ isOpen, onClose }: UploadModalProps) {
         if (price) formData.append("price", price);
 
         try {
-            const { createPost } = await import("@/actions/upload");
             const result = await createPost(formData);
 
             if (result?.success) {
@@ -275,9 +275,12 @@ export function UploadModal({ isOpen, onClose }: UploadModalProps) {
                     {/* Footer */}
                     <div className="p-6 border-t border-white/5 flex justify-end gap-4">
                         <Button variant="ghost" onClick={onClose} className="text-gray-400 hover:text-white">Cancel</Button>
-                        <Button variant="neon" className="px-8" onClick={handleSubmit} disabled={isLoading || !file}>
-                            {isLoading ? "Publishing..." : "Publish Work"}
-                        </Button>
+                        <div className="flex flex-col items-end">
+                            <Button variant="neon" className="px-8" onClick={handleSubmit} disabled={isLoading || !file}>
+                                {isLoading ? "Publishing..." : "Publish Work"}
+                            </Button>
+                            {isLoading && <span className="text-xs text-gray-500 mt-2">Large files may take a minute or two...</span>}
+                        </div>
                     </div>
                 </motion.div>
             </motion.div>
