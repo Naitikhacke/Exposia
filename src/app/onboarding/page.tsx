@@ -189,6 +189,21 @@ export default function OnboardingPage() {
                                                     <Plus className="w-5 h-5" />
                                                 </Button>
                                             </div>
+                                            <div className="flex flex-wrap gap-2 mb-4">
+                                                {["3D Modeling", "Animation", "UI/UX", "Illustration", "Next.js", "React", "Blender", "Figma"].map((suggestedSkill) => (
+                                                    <button
+                                                        key={suggestedSkill}
+                                                        onClick={() => {
+                                                            if (!data.skills.includes(suggestedSkill)) {
+                                                                setData({ ...data, skills: [...data.skills, suggestedSkill] });
+                                                            }
+                                                        }}
+                                                        className="px-3 py-1.5 rounded-full bg-white/5 text-gray-400 border border-white/10 text-xs hover:bg-white/10 hover:text-white transition-colors"
+                                                    >
+                                                        + {suggestedSkill}
+                                                    </button>
+                                                ))}
+                                            </div>
                                             <div className="flex flex-wrap gap-2">
                                                 {data.skills.map((skill, i) => (
                                                     <span key={i} className="px-3 py-1.5 rounded-full bg-primary/10 text-primary border border-primary/20 text-sm flex items-center gap-2 animate-in fade-in zoom-in duration-200">
@@ -285,7 +300,7 @@ export default function OnboardingPage() {
                                             <div className="space-y-3">
                                                 <label className="text-sm text-gray-400 uppercase tracking-widest font-semibold">Primary Goal</label>
                                                 <div className="flex gap-3">
-                                                    {["Get Clients", "Get Hired", "Networking"].map((goal) => (
+                                                    {["Sell Products", "Get Clients", "Grow Audience"].map((goal) => (
                                                         <button
                                                             key={goal}
                                                             onClick={() => setData({ ...data, goal })}

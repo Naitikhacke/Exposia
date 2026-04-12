@@ -19,6 +19,7 @@ export function UploadModal({ isOpen, onClose }: UploadModalProps) {
     const [title, setTitle] = useState("");
     const [description, setDescription] = useState("");
     const [tags, setTags] = useState("");
+    const [price, setPrice] = useState("");
 
     // File handler
     const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -54,6 +55,7 @@ export function UploadModal({ isOpen, onClose }: UploadModalProps) {
         formData.append("description", description);
         formData.append("tags", tags);
         formData.append("type", selectedType);
+        if (price) formData.append("price", price);
 
         try {
             const { createPost } = await import("@/actions/upload");
@@ -67,6 +69,7 @@ export function UploadModal({ isOpen, onClose }: UploadModalProps) {
                 setTitle("");
                 setDescription("");
                 setTags("");
+                setPrice("");
             } else {
                 console.error(result?.error);
             }
@@ -93,7 +96,7 @@ export function UploadModal({ isOpen, onClose }: UploadModalProps) {
                     animate={{ scale: 1, opacity: 1 }}
                     exit={{ scale: 0.95, opacity: 0 }}
                     onClick={(e) => e.stopPropagation()}
-                    className="w-full max-w-2xl glass-strong rounded-2xl border border-white/10 overflow-hidden"
+                    className="w-full max-w-2xl glass-strong rounded-2xl border border-white/10 overflow-hidden flex flex-col max-h-[90vh]"
                 >
                     {/* Header */}
                     <div className="flex items-center justify-between p-6 border-b border-white/5">
@@ -104,7 +107,7 @@ export function UploadModal({ isOpen, onClose }: UploadModalProps) {
                     </div>
 
                     {/* Body */}
-                    <div className="p-6 space-y-6">
+                    <div className="p-6 space-y-6 overflow-y-auto custom-scrollbar flex-1">
 
                         {/* Media Type Selection */}
                         <div className="flex gap-4">
@@ -221,16 +224,48 @@ export function UploadModal({ isOpen, onClose }: UploadModalProps) {
                                         placeholder="#cyberpunk, #3d..."
                                         className="w-full bg-black/50 border border-white/10 rounded-lg px-4 py-3 text-white focus:border-primary focus:outline-none transition-colors"
                                     />
+                                    <div className="flex flex-wrap gap-2 mt-3">
+                                        {["#3D", "#Cyberpunk", "#UIUX", "#Illustration", "#Animation", "#Character"].map((t) => (
+                                            <button
+                                                key={t}
+                                                type="button"
+                                                onClick={() => setTags(tags ? `${tags}, ${t}` : t)}
+                                                className="px-2 py-1 rounded-md bg-white/5 text-gray-400 text-xs hover:bg-white/10 hover:text-white border border-white/5 transition-colors"
+                                            >
+                                                + {t}
+                                            </button>
+                                        ))}
+                                    </div>
                                 </div>
-                                <div>
-                                    <label className="block text-sm font-medium text-gray-300 mb-2">Visibility</label>
-                                    <div className="relative">
-                                        <select className="w-full bg-black/50 border border-white/10 rounded-lg px-4 py-3 text-white focus:border-primary focus:outline-none transition-colors appearance-none">
-                                            <option>Public (Feed & Portfolio)</option>
-                                            <option>Portfolio Only</option>
-                                            <option>Feed Only</option>
-                                        </select>
-                                        <Eye className="absolute right-4 top-3.5 w-5 h-5 text-gray-400 pointer-events-none" />
+                                <div className="space-y-4">
+                                    <div>
+                                        <label className="block text-sm font-medium text-gray-300 mb-2">Visibility</label>
+                                        <div className="relative">
+                                            <select className="w-full bg-black/50 border border-white/10 rounded-lg px-4 py-3 text-white focus:border-primary focus:outline-none transition-colors appearance-none">
+                                                <option>Public (Feed & Portfolio)</option>
+                                                <option>Portfolio Only</option>
+                                                <option>Feed Only</option>
+                                            </select>
+                                            <Eye className="absolute right-4 top-3.5 w-5 h-5 text-gray-400 pointer-events-none" />
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <label className="block text-sm font-medium text-gray-300 mb-2 flex items-center justify-between">
+                                            <span>Price (Optional)</span>
+                                            <span className="text-xs text-gray-500">Connect Gateway Later</span>
+                                        </label>
+                                        <div className="relative">
+                                            <span className="absolute left-4 top-3 text-gray-400">$</span>
+                                            <input
+                                                type="number"
+                                                min="0"
+                                                step="0.01"
+                                                value={price}
+                                                onChange={(e) => setPrice(e.target.value)}
+                                                placeholder="0.00"
+                                                className="w-full bg-black/50 border border-white/10 rounded-lg pl-8 pr-4 py-3 text-white focus:border-primary focus:outline-none transition-colors"
+                                            />
+                                        </div>
                                     </div>
                                 </div>
                             </div>
