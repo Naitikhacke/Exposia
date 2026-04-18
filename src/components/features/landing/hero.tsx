@@ -89,7 +89,7 @@ export function Hero() {
                         <span className="text-primary text-sm font-medium tracking-widest uppercase">The Future of Creativity</span>
                     </div>
 
-                    <h1 className="text-6xl md:text-8xl lg:text-9xl font-bold tracking-tighter mb-6 text-white leading-none drop-shadow-2xl">
+                    <h1 className="text-5xl md:text-6xl lg:text-8xl font-bold tracking-tighter mb-6 text-white leading-none drop-shadow-2xl">
                         GET THE <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-white to-secondary animate-gradient-x neon-text">EXPOSURE</span> YOU ALWAYS <span className="text-primary neon-text">NEEDED</span>
                     </h1>
 
@@ -104,16 +104,16 @@ export function Hero() {
                     transition={{ duration: 0.8, delay: 0.4 }}
                     className="flex flex-col sm:flex-row gap-6 justify-center pointer-events-auto"
                 >
-                    <Link href="/signup">
-                        <Button variant="neon" size="lg" className="text-lg px-10 py-7 rounded-full font-bold tracking-wide shadow-[0_0_20px_rgba(0,240,255,0.4)] hover:shadow-[0_0_40px_rgba(0,240,255,0.6)] hover:scale-105 transition-all duration-300">
+                    <Button asChild variant="neon" size="lg" className="text-lg px-10 py-7 rounded-full font-bold tracking-wide shadow-[0_0_20px_rgba(0,240,255,0.4)] hover:shadow-[0_0_40px_rgba(0,240,255,0.6)] hover:scale-105 transition-all duration-300">
+                        <Link href="/signup">
                             Create Portfolio
-                        </Button>
-                    </Link>
-                    <Link href="/explore">
-                        <Button variant="glass" size="lg" className="text-lg px-10 py-7 rounded-full font-medium hover:bg-white/10 hover:scale-105 transition-all duration-300 border-white/20">
+                        </Link>
+                    </Button>
+                    <Button asChild variant="glass" size="lg" className="text-lg px-10 py-7 rounded-full font-medium hover:bg-white/10 hover:scale-105 transition-all duration-300 border-white/20">
+                        <Link href="#features" scroll={true}>
                             Explore Creators
-                        </Button>
-                    </Link>
+                        </Link>
+                    </Button>
                 </motion.div>
             </div>
 
