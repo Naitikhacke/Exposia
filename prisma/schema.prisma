@@ -240,3 +240,11 @@ model PlatformEarnings {
   source    String   // e.g. "Fee: ItemName"
   createdAt DateTime @default(now())
 }
+
+model OTP {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  code      String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+}

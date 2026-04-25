@@ -65,7 +65,7 @@ function Scene() {
 
 export function Hero() {
     return (
-        <section className="relative h-screen w-full overflow-hidden flex flex-col items-center justify-center bg-black">
+        <section className="relative min-h-[100svh] py-24 w-full overflow-hidden flex flex-col items-center justify-center bg-black">
             <div className="absolute inset-0 z-0 opacity-60">
                 <Canvas dpr={[1, 2]}>
                     <Suspense fallback={null}>
@@ -79,21 +79,21 @@ export function Hero() {
             {/* Radial gradient overlay for better text contrast */}
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,#000000_100%)] z-0 pointer-events-none opacity-80" />
 
-            <div className="z-10 text-center px-4 max-w-5xl mx-auto space-y-8 pointer-events-none select-none relative">
+            <div className="z-10 text-center px-4 max-w-5xl mx-auto space-y-6 pointer-events-none select-none relative">
                 <motion.div
                     initial={{ opacity: 0, y: 30 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 1, ease: "easeOut" }}
                 >
-                    <div className="inline-block mb-6 px-6 py-2 rounded-full border border-primary/30 bg-primary/5 backdrop-blur-md shadow-[0_0_15px_rgba(0,240,255,0.1)]">
-                        <span className="text-primary text-sm font-medium tracking-widest uppercase">The Future of Creativity</span>
+                    <div className="inline-block mb-4 px-5 py-1.5 rounded-full border border-primary/30 bg-primary/5 backdrop-blur-md shadow-[0_0_15px_rgba(0,240,255,0.1)]">
+                        <span className="text-primary text-xs md:text-sm font-medium tracking-widest uppercase">The Future of Creativity</span>
                     </div>
 
-                    <h1 className="text-5xl md:text-6xl lg:text-8xl font-bold tracking-tighter mb-6 text-white leading-none drop-shadow-2xl">
+                    <h1 className="text-4xl md:text-5xl lg:text-7xl font-bold tracking-tighter mb-4 text-white leading-none drop-shadow-2xl">
                         GET THE <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-white to-secondary animate-gradient-x neon-text">EXPOSURE</span> YOU ALWAYS <span className="text-primary neon-text">NEEDED</span>
                     </h1>
 
-                    <p className="text-xl md:text-2xl text-gray-300 max-w-2xl mx-auto mb-10 font-light leading-relaxed drop-shadow-lg">
+                    <p className="text-lg md:text-xl text-gray-300 max-w-2xl mx-auto mb-8 font-light leading-relaxed drop-shadow-lg">
                         The next-generation portfolio platform for <span className="text-white font-medium">artists, designers & visionaries</span>.
                     </p>
                 </motion.div>
@@ -102,14 +102,14 @@ export function Hero() {
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.8, delay: 0.4 }}
-                    className="flex flex-col sm:flex-row gap-6 justify-center pointer-events-auto"
+                    className="flex flex-col sm:flex-row gap-4 justify-center pointer-events-auto"
                 >
-                    <Button asChild variant="neon" size="lg" className="text-lg px-10 py-7 rounded-full font-bold tracking-wide shadow-[0_0_20px_rgba(0,240,255,0.4)] hover:shadow-[0_0_40px_rgba(0,240,255,0.6)] hover:scale-105 transition-all duration-300">
+                    <Button asChild variant="neon" size="lg" className="text-base px-8 py-6 rounded-full font-bold tracking-wide shadow-[0_0_20px_rgba(0,240,255,0.4)] hover:shadow-[0_0_40px_rgba(0,240,255,0.6)] hover:scale-105 transition-all duration-300">
                         <Link href="/signup">
                             Create Portfolio
                         </Link>
                     </Button>
-                    <Button asChild variant="glass" size="lg" className="text-lg px-10 py-7 rounded-full font-medium hover:bg-white/10 hover:scale-105 transition-all duration-300 border-white/20">
+                    <Button asChild variant="glass" size="lg" className="text-base px-8 py-6 rounded-full font-medium hover:bg-white/10 hover:scale-105 transition-all duration-300 border-white/20">
                         <Link href="#features" scroll={true}>
                             Explore Creators
                         </Link>

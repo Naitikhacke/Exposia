@@ -2,7 +2,7 @@
 import { motion } from "framer-motion";
 import Link from "next/link";
 
-export function AuthLayout({ children }: { children: React.ReactNode }) {
+export function AuthLayout({ children, className = "max-w-md" }: { children: React.ReactNode, className?: string }) {
     return (
         <div className="min-h-screen w-full bg-black flex items-center justify-center relative overflow-hidden p-6">
             {/* Background Elements */}
@@ -30,8 +30,8 @@ export function AuthLayout({ children }: { children: React.ReactNode }) {
             />
 
             {/* Content */}
-            <div className="relative z-10 w-full max-w-md">
-                <div className="text-center mb-8">
+            <div className={`relative z-10 w-full ${className} flex flex-col items-center justify-center`}>
+                <div className="text-center mb-8 w-full">
                     <Link href="/" className="inline-block text-3xl font-bold tracking-tighter group relative">
                         <span className="relative z-10 text-white">EXPOSIA</span>
                         <span className="text-primary group-hover:text-white transition-colors duration-300">.</span>
